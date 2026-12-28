@@ -1,6 +1,6 @@
-# Hamiltonian simulation experiments reproduction
+# When error detection beats error mitigation in Hamiltonian simulation
 
-Numerical simulations of error detection and mitigation for digital Hamiltonian simulation for reproducing the paper _"When error detection beats error mitigation in Hamiltonian simulation"_.
+Code for reproducing the numerical experiments, figures and tables in the paper _"When error detection beats error mitigation in Hamiltonian simulation"_.
 
 ## Run
 
@@ -28,3 +28,5 @@ The smoke profile uses smaller experiment grids. Use a separate output directory
 - `results/paper/figures/`: figures (PDF, SVG, PNG)
 - `results/paper/figure_data/`: underlying figure data
 - `results/paper/tables/`: numerical tables
+
+Please cite the associated paper if you use this code or its results.
