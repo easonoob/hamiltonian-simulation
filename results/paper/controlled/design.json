@@ -1,0 +1,81 @@
+{
+  "profile": "small",
+  "models": [
+    "tfim",
+    "xxz"
+  ],
+  "anchor": {
+    "n": 4,
+    "steps": 16,
+    "time": 2.0,
+    "cadence": 4
+  },
+  "grids": {
+    "cadence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "width": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "depth": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32
+    ]
+  },
+  "offsets": [
+    -0.2,
+    -0.15000000000000002,
+    -0.1,
+    -0.04999999999999999,
+    0.0,
+    0.04999999999999999,
+    0.10000000000000003,
+    0.15000000000000002,
+    0.2
+  ],
+  "rates": [
+    0.00075,
+    0.003,
+    0.009
+  ],
+  "budget": 1000000,
+  "channels": [
+    "depol",
+    "phase",
+    "correlated_zz"
+  ],
+  "physical_conditions": 336,
+  "physical_circuit_channel_jobs": 180,
+  "records": 8064,
+  "reference": "noiseless Trotter circuit",
+  "aggregation": "median of paired observable RMSE ratios within each circuit; Hamiltonians displayed separately",
+  "seconds": 32.10969256899989
+}

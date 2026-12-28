@@ -1,0 +1,7 @@
+model,n,method,steps_per_check,sufficient_budget_millions,pec_lower_bound_millions,hybrid_exact_rmse,pec_exact_rmse
+xxz,4,conditional,2.0,325.191746,724.176144,0.00744040181175019,0.015138197225666427
+fermi_ring,4,conditional,2.0,48.6607,65.20066,0.007909879568199732,0.012503817634105874
+tfim,4,pec,4.0,6.83136,2.99136,,
+xxz,6,conditional,1.0,6106.04267,12541.617264,,
+fermi_ring,6,conditional,1.0,156.27024,437.52715,,
+tfim,6,pec,4.0,16.71552,10.31552,,

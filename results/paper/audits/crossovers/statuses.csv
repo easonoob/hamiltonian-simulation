@@ -1,0 +1,11 @@
+model,status,count
+cluster,bracketed,6
+fermi_ring,below_grid,5
+fermi_ring,bracketed,1
+mfim,above_grid,1
+mfim,bracketed,5
+tfim,bracketed,6
+xxz,bracketed,6
+xxz_stag,below_grid,1
+xxz_stag,bracketed,5
+xy_stag,bracketed,6

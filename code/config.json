@@ -1,0 +1,243 @@
+{
+  "seed": 20260924,
+  "estimator_projection": "none",
+  "l1_models": [
+    "xxz",
+    "xxz_stag",
+    "xy_stag",
+    "tfim",
+    "mfim",
+    "cluster",
+    "fermi_ring"
+  ],
+  "l1_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "lams": [
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+  ],
+  "dt": 0.1,
+  "n_steps": 50,
+  "record_every": 2,
+  "shot_every": 1,
+  "syn_every": 5,
+  "extra_cadences": [],
+  "det_zne": true,
+  "gate_budgets": [
+    1000000.0
+  ],
+  "shot_budgets": [],
+  "repeats": 200,
+  "rob_noises": [
+    "twirled_ad",
+    "dephasing"
+  ],
+  "rob_models": [
+    "xxz",
+    "xxz_stag",
+    "xy_stag",
+    "tfim",
+    "mfim",
+    "cluster",
+    "fermi_ring"
+  ],
+  "rob_sizes": [
+    4,
+    6
+  ],
+  "rob_lams": [
+    0.0001,
+    0.001,
+    0.003
+  ],
+  "real_noises": [
+    "hw_realistic",
+    "idle_stress",
+    "zz_biased",
+    "hw_1q",
+    "inhomog"
+  ],
+  "real_models": [
+    "xxz",
+    "xxz_stag",
+    "xy_stag",
+    "tfim",
+    "mfim",
+    "cluster",
+    "fermi_ring"
+  ],
+  "real_sizes": [
+    4,
+    6
+  ],
+  "real_lams": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "l2_models": [
+    "tfim",
+    "mfim"
+  ],
+  "l2_sizes": [
+    4,
+    6
+  ],
+  "qd_angle": 0.05,
+  "qd_tmax": 1.5,
+  "qd_record_dt": 0.1,
+  "qd_circuits": 32,
+  "qd_syn_every": 30,
+  "l3_models": [
+    "lossy_xy",
+    "lossy_xxz",
+    "imag_tfim",
+    "lossy_tfim",
+    "lossy_cluster"
+  ],
+  "l3_sizes": [
+    3,
+    4
+  ],
+  "l3_K": 30.0,
+  "l3_h": 0.4,
+  "l3_mass_cut": 0.0,
+  "l3_mem_gb": {
+    "3": 0.9,
+    "4": 1.2
+  },
+  "l3_dt": 0.1,
+  "l3_steps": 20,
+  "l3_record_every": 2,
+  "l3_syn_every": 5,
+  "l3_lams": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "l3_det_zne_lams": [
+    0.001
+  ],
+  "l3_gate_budgets": [
+    1000000.0,
+    10000000.0,
+    100000000.0,
+    1000000000.0,
+    10000000000.0
+  ],
+  "l3_shot_budgets": [
+    10000.0,
+    100000.0,
+    1000000.0,
+    10000000.0
+  ],
+  "mem_per_task_gb": 0.9,
+  "save_repeats": false,
+  "routing_models": [
+    "fermi_ring",
+    "tfim",
+    "xxz"
+  ],
+  "routing_sizes": [
+    4,
+    6
+  ],
+  "routing_seeds": [
+    0,
+    1,
+    2
+  ],
+  "routing_optimization_level": 1,
+  "cadence_sizes": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "schedule_seed": 20261025,
+  "methods": [
+    "bare",
+    "pec",
+    "det",
+    "det_pec"
+  ],
+  "noise_models": [
+    "amplitude_damping",
+    "phase",
+    "decoherence",
+    "correlated_zz"
+  ],
+  "noise_models_hamiltonians": [
+    "tfim",
+    "mfim"
+  ],
+  "noise_sizes": [
+    4,
+    6
+  ],
+  "code_names": [
+    "repetition_bit",
+    "repetition_phase",
+    "five_qubit"
+  ],
+  "code_models": [
+    "tfim"
+  ],
+  "code_sizes": [
+    2
+  ],
+  "code_noises": [
+    "depol",
+    "phase"
+  ],
+  "code_lams": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "code_mem_per_task_gb": 1.2,
+  "large_sizes": [
+    9,
+    10
+  ],
+  "enable_large": false,
+  "large_mem_per_task_gb": 6.0,
+  "noise_parameters": {
+    "decoherence": {
+      "t2_over_t1": 0.8,
+      "idle_ratio": 1.0
+    },
+    "correlated_zz": {
+      "zz_eta": 1.0
+    }
+  },
+  "noise_infidelities": [
+    7.500000000000001e-05,
+    0.000225,
+    0.00075,
+    0.0022500000000000003
+  ],
+  "qdrift_methods": [
+    "bare",
+    "pec",
+    "zne_rich",
+    "det",
+    "det_zrich",
+    "det_pec"
+  ]
+}

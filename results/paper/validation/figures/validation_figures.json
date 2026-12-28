@@ -1,0 +1,28 @@
+{
+  "profile": "full",
+  "font": "Liberation Serif",
+  "fingerprint": "eea29ad5b3894085c5917b1256ef4ce1d532c224963922214adeddc2e9fd8517",
+  "predictions": "predictions.json",
+  "measurements": "validation_manifest.json",
+  "figures": [
+    "fig06_equal_budget.pdf",
+    "fig06_equal_budget.svg",
+    "fig06_equal_budget.png",
+    "fig07_residual_cost.pdf",
+    "fig07_residual_cost.svg",
+    "fig07_residual_cost.png",
+    "fig08_signed_denominators.pdf",
+    "fig08_signed_denominators.svg",
+    "fig08_signed_denominators.png",
+    "fig09_cadence_calibration.pdf",
+    "fig09_cadence_calibration.svg",
+    "fig09_cadence_calibration.png",
+    "fig10_heldout_decisions.pdf",
+    "fig10_heldout_decisions.svg",
+    "fig10_heldout_decisions.png"
+  ],
+  "budget_panels": [
+    100000,
+    1000000
+  ]
+}

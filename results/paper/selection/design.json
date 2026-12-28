@@ -1,0 +1,26 @@
+{
+  "profile": "focused",
+  "circuit_widths": [
+    4
+  ],
+  "infidelities": [
+    0.0001,
+    0.0003,
+    0.0006
+  ],
+  "cadences": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "assignment_errors": [
+    0.0,
+    0.001
+  ],
+  "target": 0.01,
+  "max_cnot_budget": 100000000000,
+  "reference": "Noiseless Trotter circuit",
+  "decision": "Minimum certified scheduled CNOT cost",
+  "scoring_completed": true
+}

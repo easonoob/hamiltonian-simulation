@@ -1,0 +1,642 @@
+{
+  "status": "complete",
+  "scope": "manuscript_full",
+  "font": "Liberation Serif",
+  "figures": [
+    {
+      "name": "paper/law_main",
+      "caption": "Statistical-cost crossover. (a) Final-time geometric mean of detection-to-PEC variance cost over retained observables for 42 circuits at $t=5$, shown down to $10^{-3}$. (b) First-order boundary and simulated crossings. Open arrows give sampled bounds for unresolved crossings. (c) Rescaled cost collapse. (d,e) Observed and predicted crossover exposures on the same grid, for final times and earlier prefixes. Open markers in (e) highlight larger registers. Bands mark $\\pm25\\%$. The analytical curves use the Iceberg depolarizing model.",
+      "files": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/law_main.pdf",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/law_main.svg",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/law_main.png"
+      ],
+      "source_checkpoints": [
+        "L1_depol_cluster_n3.npz",
+        "L1_depol_cluster_n4.npz",
+        "L1_depol_cluster_n5.npz",
+        "L1_depol_cluster_n6.npz",
+        "L1_depol_cluster_n7.npz",
+        "L1_depol_cluster_n8.npz",
+        "L1_depol_fermi_ring_n3.npz",
+        "L1_depol_fermi_ring_n4.npz",
+        "L1_depol_fermi_ring_n5.npz",
+        "L1_depol_fermi_ring_n6.npz",
+        "L1_depol_fermi_ring_n7.npz",
+        "L1_depol_fermi_ring_n8.npz",
+        "L1_depol_mfim_n3.npz",
+        "L1_depol_mfim_n4.npz",
+        "L1_depol_mfim_n5.npz",
+        "L1_depol_mfim_n6.npz",
+        "L1_depol_mfim_n7.npz",
+        "L1_depol_mfim_n8.npz",
+        "L1_depol_tfim_n10.npz",
+        "L1_depol_tfim_n3.npz",
+        "L1_depol_tfim_n4.npz",
+        "L1_depol_tfim_n5.npz",
+        "L1_depol_tfim_n6.npz",
+        "L1_depol_tfim_n7.npz",
+        "L1_depol_tfim_n8.npz",
+        "L1_depol_tfim_n9.npz",
+        "L1_depol_xxz_n3.npz",
+        "L1_depol_xxz_n4.npz",
+        "L1_depol_xxz_n5.npz",
+        "L1_depol_xxz_n6.npz",
+        "L1_depol_xxz_n7.npz",
+        "L1_depol_xxz_n8.npz",
+        "L1_depol_xxz_stag_n3.npz",
+        "L1_depol_xxz_stag_n4.npz",
+        "L1_depol_xxz_stag_n5.npz",
+        "L1_depol_xxz_stag_n6.npz",
+        "L1_depol_xxz_stag_n7.npz",
+        "L1_depol_xxz_stag_n8.npz",
+        "L1_depol_xy_stag_n3.npz",
+        "L1_depol_xy_stag_n4.npz",
+        "L1_depol_xy_stag_n5.npz",
+        "L1_depol_xy_stag_n6.npz",
+        "L1_depol_xy_stag_n7.npz",
+        "L1_depol_xy_stag_n8.npz"
+      ],
+      "inputs": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig01_overhead.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig01_wide_prefixes.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig05_decision_rule.data.csv"
+      ],
+      "qa": {
+        "outside_text": [],
+        "views": [
+          {
+            "xlim": [
+              0.0012114496411747885,
+              74.68738024657641
+            ],
+            "ylim": [
+              0.001,
+              5.1983250393857485
+            ],
+            "artist_points_outside_view": 235
+          },
+          {
+            "xlim": [
+              0.8,
+              5.25
+            ],
+            "ylim": [
+              0.0005,
+              135.72
+            ],
+            "artist_points_outside_view": 3
+          },
+          {
+            "xlim": [
+              0.0,
+              3.0
+            ],
+            "ylim": [
+              -3.7905360140002595,
+              1.228120762571441
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              0.012,
+              3.0
+            ],
+            "ylim": [
+              0.012,
+              3.0
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              0.0010956670913967394,
+              3.0
+            ],
+            "ylim": [
+              0.0010956670913967394,
+              3.0
+            ],
+            "artist_points_outside_view": 0
+          }
+        ],
+        "font_scale": 1.0
+      },
+      "width_mm": 179.9999222222222
+    },
+    {
+      "name": "paper/bias_accuracy",
+      "caption": "Bias and fixed accuracy. (a,b) Pooled absolute bias and signed representative-observable bias under depolarization. Dashed segments in (a) mark $\\Omega/5$. (c) Detection bias at each circuit's bracketed variance crossover. (d,e) Reachable fraction and median asymptotic CNOT cost at $\\epsilon=0.01$ for the matched final-time channel cohort, including detection with partial PEC. Infinite median costs leave gaps. (f) Median finite-budget RMSE ratios for detection and the hybrid relative to ordinary PEC on the same circuit and observable. Entries give the attempted CNOTs per setting. Each point uses 512 repeats per method, strength, circuit and measurement basis.",
+      "files": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/bias_accuracy.pdf",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/bias_accuracy.svg",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/bias_accuracy.png"
+      ],
+      "source_checkpoints": [
+        "L1_amplitude_damping_mfim_n3.npz",
+        "L1_amplitude_damping_mfim_n4.npz",
+        "L1_amplitude_damping_mfim_n5.npz",
+        "L1_amplitude_damping_mfim_n6.npz",
+        "L1_amplitude_damping_tfim_n3.npz",
+        "L1_amplitude_damping_tfim_n4.npz",
+        "L1_amplitude_damping_tfim_n5.npz",
+        "L1_amplitude_damping_tfim_n6.npz",
+        "L1_correlated_zz_mfim_n3.npz",
+        "L1_correlated_zz_mfim_n4.npz",
+        "L1_correlated_zz_mfim_n5.npz",
+        "L1_correlated_zz_mfim_n6.npz",
+        "L1_correlated_zz_tfim_n3.npz",
+        "L1_correlated_zz_tfim_n4.npz",
+        "L1_correlated_zz_tfim_n5.npz",
+        "L1_correlated_zz_tfim_n6.npz",
+        "L1_decoherence_mfim_n3.npz",
+        "L1_decoherence_mfim_n4.npz",
+        "L1_decoherence_mfim_n5.npz",
+        "L1_decoherence_mfim_n6.npz",
+        "L1_decoherence_tfim_n3.npz",
+        "L1_decoherence_tfim_n4.npz",
+        "L1_decoherence_tfim_n5.npz",
+        "L1_decoherence_tfim_n6.npz",
+        "L1_depol_cluster_n3.npz",
+        "L1_depol_cluster_n4.npz",
+        "L1_depol_cluster_n5.npz",
+        "L1_depol_cluster_n6.npz",
+        "L1_depol_cluster_n7.npz",
+        "L1_depol_cluster_n8.npz",
+        "L1_depol_fermi_ring_n3.npz",
+        "L1_depol_fermi_ring_n4.npz",
+        "L1_depol_fermi_ring_n5.npz",
+        "L1_depol_fermi_ring_n6.npz",
+        "L1_depol_fermi_ring_n7.npz",
+        "L1_depol_fermi_ring_n8.npz",
+        "L1_depol_mfim_n3.npz",
+        "L1_depol_mfim_n4.npz",
+        "L1_depol_mfim_n5.npz",
+        "L1_depol_mfim_n6.npz",
+        "L1_depol_mfim_n7.npz",
+        "L1_depol_mfim_n8.npz",
+        "L1_depol_tfim_n3.npz",
+        "L1_depol_tfim_n4.npz",
+        "L1_depol_tfim_n5.npz",
+        "L1_depol_tfim_n6.npz",
+        "L1_depol_tfim_n7.npz",
+        "L1_depol_tfim_n8.npz",
+        "L1_depol_xxz_n3.npz",
+        "L1_depol_xxz_n4.npz",
+        "L1_depol_xxz_n5.npz",
+        "L1_depol_xxz_n6.npz",
+        "L1_depol_xxz_n7.npz",
+        "L1_depol_xxz_n8.npz",
+        "L1_depol_xxz_stag_n3.npz",
+        "L1_depol_xxz_stag_n4.npz",
+        "L1_depol_xxz_stag_n5.npz",
+        "L1_depol_xxz_stag_n6.npz",
+        "L1_depol_xxz_stag_n7.npz",
+        "L1_depol_xxz_stag_n8.npz",
+        "L1_depol_xy_stag_n3.npz",
+        "L1_depol_xy_stag_n4.npz",
+        "L1_depol_xy_stag_n5.npz",
+        "L1_depol_xy_stag_n6.npz",
+        "L1_depol_xy_stag_n7.npz",
+        "L1_depol_xy_stag_n8.npz",
+        "L1_phase_mfim_n3.npz",
+        "L1_phase_mfim_n4.npz",
+        "L1_phase_mfim_n5.npz",
+        "L1_phase_mfim_n6.npz",
+        "L1_phase_tfim_n3.npz",
+        "L1_phase_tfim_n4.npz",
+        "L1_phase_tfim_n5.npz",
+        "L1_phase_tfim_n6.npz"
+      ],
+      "inputs": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig02_accuracy.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig02_finite_curves.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig02_l1_infinite_shot_dynamics.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig03_l1_asymptotic_bias.data.csv"
+      ],
+      "qa": {
+        "outside_text": [],
+        "views": [
+          {
+            "xlim": [
+              5.600728060897732e-06,
+              0.014283857228943339
+            ],
+            "ylim": [
+              0.16428222551334276,
+              1.3865579912041384
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              -0.3331017950260749,
+              0.14529748143592688
+            ],
+            "ylim": [
+              -0.3331017950260749,
+              0.14529748143592688
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              0.9484745762711865,
+              4.267532956685499
+            ],
+            "ylim": [
+              0.00027258841628344666,
+              0.9161245230076732
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              5.309593382881028e-06,
+              0.010594031584670649
+            ],
+            "ylim": [
+              -4.0,
+              104.0
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              5.309593382881028e-06,
+              0.010594031584670649
+            ],
+            "ylim": [
+              90786.76066004075,
+              8.158993098007272e+27
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              5.309593382881028e-06,
+              0.010594031584670649
+            ],
+            "ylim": [
+              0.006970263146212536,
+              23.977527229511573
+            ],
+            "artist_points_outside_view": 0
+          }
+        ],
+        "font_scale": 1.0
+      },
+      "width_mm": 179.9999222222222
+    },
+    {
+      "name": "paper/noise_and_codes",
+      "caption": "Noise channels and detection codes. (a,b) Signed $Z$-polarization bias against noiseless TFIM at $n=4$ and average CX infidelity $1-F_{\\rm avg}=0.00075$. The vertical scales differ. (c) Detection-to-PEC variance cost at matched local infidelity, shown down to $10^{-3}$. Thermal relaxation also includes scheduled idles. (d,e) Median detection bias and acceptance for two-spin TFIM at $t=1$. (f) Bias and variance cost at the same reference infidelity. Solid and dashed curves in (d,e) give depolarization and dephasing, respectively. Filled and open symbols encode the same channel distinction in (f). All costs include attempted preparation and checks, plus code-specific decoding where used.",
+      "files": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/noise_and_codes.pdf",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/noise_and_codes.svg",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/noise_and_codes.png"
+      ],
+      "source_checkpoints": [
+        "L1_amplitude_damping_mfim_n3.npz",
+        "L1_amplitude_damping_mfim_n4.npz",
+        "L1_amplitude_damping_mfim_n5.npz",
+        "L1_amplitude_damping_mfim_n6.npz",
+        "L1_amplitude_damping_tfim_n3.npz",
+        "L1_amplitude_damping_tfim_n4.npz",
+        "L1_amplitude_damping_tfim_n5.npz",
+        "L1_amplitude_damping_tfim_n6.npz",
+        "L1_correlated_zz_mfim_n3.npz",
+        "L1_correlated_zz_mfim_n4.npz",
+        "L1_correlated_zz_mfim_n5.npz",
+        "L1_correlated_zz_mfim_n6.npz",
+        "L1_correlated_zz_tfim_n3.npz",
+        "L1_correlated_zz_tfim_n4.npz",
+        "L1_correlated_zz_tfim_n5.npz",
+        "L1_correlated_zz_tfim_n6.npz",
+        "L1_decoherence_mfim_n3.npz",
+        "L1_decoherence_mfim_n4.npz",
+        "L1_decoherence_mfim_n5.npz",
+        "L1_decoherence_mfim_n6.npz",
+        "L1_decoherence_tfim_n3.npz",
+        "L1_decoherence_tfim_n4.npz",
+        "L1_decoherence_tfim_n5.npz",
+        "L1_decoherence_tfim_n6.npz",
+        "L1_depol_five_qubit_tfim_n2.npz",
+        "L1_depol_mfim_n3.npz",
+        "L1_depol_mfim_n4.npz",
+        "L1_depol_mfim_n5.npz",
+        "L1_depol_mfim_n6.npz",
+        "L1_depol_repetition_bit_tfim_n2.npz",
+        "L1_depol_repetition_phase_tfim_n2.npz",
+        "L1_depol_tfim_n2.npz",
+        "L1_depol_tfim_n3.npz",
+        "L1_depol_tfim_n4.npz",
+        "L1_depol_tfim_n5.npz",
+        "L1_depol_tfim_n6.npz",
+        "L1_phase_five_qubit_tfim_n2.npz",
+        "L1_phase_mfim_n3.npz",
+        "L1_phase_mfim_n4.npz",
+        "L1_phase_mfim_n5.npz",
+        "L1_phase_mfim_n6.npz",
+        "L1_phase_repetition_bit_tfim_n2.npz",
+        "L1_phase_repetition_phase_tfim_n2.npz",
+        "L1_phase_tfim_n2.npz",
+        "L1_phase_tfim_n3.npz",
+        "L1_phase_tfim_n4.npz",
+        "L1_phase_tfim_n5.npz",
+        "L1_phase_tfim_n6.npz"
+      ],
+      "inputs": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig03_channel_variance.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig03_code_curves.data.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig03_polarization.data.csv"
+      ],
+      "qa": {
+        "outside_text": [],
+        "views": [
+          {
+            "xlim": [
+              -0.14500000000000002,
+              5.245
+            ],
+            "ylim": [
+              -0.09552652226115224,
+              0.01666571037830989
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              -0.14500000000000002,
+              5.245
+            ],
+            "ylim": [
+              -0.00325651753279249,
+              0.0014399601981000252
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              5.309593382881028e-06,
+              0.010594031584670649
+            ],
+            "ylim": [
+              0.001,
+              5.0
+            ],
+            "artist_points_outside_view": 5
+          },
+          {
+            "xlim": [
+              5.309593382881028e-06,
+              0.010594031584670649
+            ],
+            "ylim": [
+              9.398282145727148e-06,
+              0.07741003673374103
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              5.309593382881028e-06,
+              0.010594031584670649
+            ],
+            "ylim": [
+              -4.0,
+              104.0
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              0.8670564133052551,
+              19.99887412956987
+            ],
+            "ylim": [
+              0.0013087566802948206,
+              0.011016771392713011
+            ],
+            "artist_points_outside_view": 0
+          }
+        ],
+        "font_scale": 1.0
+      },
+      "width_mm": 179.9999222222222
+    },
+    {
+      "name": "paper/qdrift_1col",
+      "caption": "Median qDrift error relative to exact continuous-time dynamics for a 32-circuit library at $n=4$ and $\\lambda=0.001$. The time axis uses the actual sampled prefixes. The noiseless library retains the approximation error of the sampled algorithm. Hybrid PEC cancels characterized evolution noise within the encoded circuits.",
+      "files": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/qdrift_1col.pdf",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/qdrift_1col.svg",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/qdrift_1col.png"
+      ],
+      "source_checkpoints": [
+        "L2_depol_mfim_n4.npz",
+        "L2_depol_tfim_n4.npz"
+      ],
+      "inputs": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/fig06_l2_algorithmic_and_noise_bias.data.csv"
+      ],
+      "qa": {
+        "outside_text": [],
+        "views": [
+          {
+            "xlim": [
+              -0.022499999999999992,
+              1.5725
+            ],
+            "ylim": [
+              0.004015486252291944,
+              0.3035232528223741
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              -0.02181855084229764,
+              1.5744875177592859
+            ],
+            "ylim": [
+              0.004015486252291944,
+              0.3035232528223741
+            ],
+            "artist_points_outside_view": 0
+          }
+        ],
+        "font_scale": 1.0
+      },
+      "width_mm": 88.89999999999999
+    },
+    {
+      "name": "paper/routing_1col",
+      "caption": "Compilation overhead and accepted logical-fault witnesses for 135 compiled circuits. Each small point is one routing seed. Symbols and bars give medians and ranges for (a) attempted CNOT overhead and (b) the largest single-fault witness count over preparation and syndrome gadgets. The line at $\\Omega=5$ is the ideal-check depolarizing reference.",
+      "files": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/routing_1col.pdf",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/routing_1col.svg",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/figures/routing_1col.png"
+      ],
+      "source_checkpoints": [],
+      "inputs": [
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/connectivity.csv",
+        "/run/media/eason/ssd/eason_project/qDrift_hamiltonian/phase_3/hamiltonian_simulation_clean/hamiltonian_simulation/results/paper/primary/routing_circuits.csv"
+      ],
+      "qa": {
+        "outside_text": [],
+        "views": [
+          {
+            "xlim": [
+              -0.5,
+              8.5
+            ],
+            "ylim": [
+              0.0,
+              14.398399999999999
+            ],
+            "artist_points_outside_view": 0
+          },
+          {
+            "xlim": [
+              -0.5,
+              8.5
+            ],
+            "ylim": [
+              -8.0,
+              255.36
+            ],
+            "artist_points_outside_view": 0
+          }
+        ],
+        "font_scale": 1.0
+      },
+      "width_mm": 88.89999999999999
+    }
+  ],
+  "statistics": [
+    "prefix counts: recorded; largest |recorded - reconstructed| over all prefixes of known models: 0",
+    "final time: 42 circuits, 35 crossing, 6 below, 1 above; crossings 0.024-1.67",
+    "  grid-matched, first order: n=35 median 0.132 IQR 0.050-0.198 <25% 30; model-cluster CI 0.057-0.174; leave-one-model-out 0.097-0.138; circuit CI 0.071-0.171",
+    "    same interval 13/35; outcomes 40/42",
+    "  grid-matched, first order, kappa=1/2: n=35 median 0.330 IQR 0.102-0.516 <25% 17; model-cluster CI 0.110-0.516; leave-one-model-out 0.174-0.375; circuit CI 0.134-0.459",
+    "    same interval 12/35; outcomes 39/42",
+    "  grid-matched, finite noise: n=35 median 0.100 IQR 0.046-0.188 <25% 30; model-cluster CI 0.060-0.171; leave-one-model-out 0.093-0.128; circuit CI 0.074-0.169",
+    "    same interval 14/35; outcomes 40/42",
+    "  continuous, first order: n=35 median 0.128 IQR 0.050-0.202 <25% 30; model-cluster CI 0.053-0.179; leave-one-model-out 0.095-0.143; circuit CI 0.068-0.170",
+    "  continuous, finite noise: n=35 median 0.104 IQR 0.049-0.186 <25% 30; model-cluster CI 0.060-0.176; leave-one-model-out 0.091-0.122; circuit CI 0.072-0.166",
+    "  continuous obs/law median 0.921; grid/law median for the law itself 0.995",
+    "  median observed/predicted by model (first order, finite noise): {'cluster': (1.122, 1.161), 'fermi_ring': (0.781, 0.781), 'mfim': (0.835, 1.021), 'tfim': (1.04, 1.063), 'xxz': (0.811, 0.812), 'xxz_stag': (0.958, 0.959), 'xy_stag': (0.823, 0.825)}",
+    "  PEC overhead Gamma^2 at the crossings 1.09-516.3",
+    "  above the grid: mfim n=3, law 6.13, largest sampled exposure 2.00",
+    "prefixes before the final time: 2078 circuits, Omega 0.86-7.25, 1662 crossing, 230 below, 186 above; checks 0-9",
+    "  first order, kappa=3/4: n=1589 median 0.136 IQR 0.057-0.254 <25% 1181; model-cluster CI 0.095-0.200; leave-one-model-out 0.119-0.154; circuit-cluster CI 0.106-0.172",
+    "    outcomes 1967/2078; same interval 639/1589; within 25% 0.74; readout-only circuits: 84/102 median 0.384",
+    "  first order, segment kappa: n=1613 median 0.110 IQR 0.050-0.225 <25% 1263; model-cluster CI 0.075-0.173; leave-one-model-out 0.095-0.131; circuit-cluster CI 0.089-0.142",
+    "    outcomes 1991/2078; same interval 731/1613; within 25% 0.78; readout-only circuits: 90/102 median 0.241",
+    "  finite noise: n=1654 median 0.086 IQR 0.039-0.185 <25% 1359; model-cluster CI 0.061-0.131; leave-one-model-out 0.075-0.095; circuit-cluster CI 0.069-0.107",
+    "    outcomes 2019/2078; same interval 873/1654; within 25% 0.82; readout-only circuits: 94/102 median 0.179",
+    "  count check: r(1e-05)/law median 0.9966, IQR 0.9897-0.9988, within 1% 0.75",
+    "  Iceberg, equal rounds: rel. error by lambda {1e-05: (-0.0002, -0.0002), 1.258925411794166e-05: (-0.0002, -0.0002), 1.584893192461114e-05: (-0.0003, -0.0003), 1.9952623149688783e-05: (-0.0004, -0.0003), 2.5118864315095825e-05: (-0.0005, -0.0004), 3.1622776601683795e-05: (-0.0006, -0.0005), 3.9810717055349695e-05: (-0.0007, -0.0007), 5.011872336272725e-05: (-0.0009, -0.0008), 6.309573444801929e-05: (-0.0011, -0.0011), 7.943282347242822e-05: (-0.0014, -0.0013), 0.0001: (-0.0018, -0.0017), 0.0001258925411794: (-0.0023, -0.0021), 0.0001584893192461: (-0.0029, -0.0027), 0.0001995262314968: (-0.0037, -0.0034), 0.0002511886431509: (-0.0046, -0.0043), 0.0003162277660168: (-0.0059, -0.0054), 0.0003981071705534: (-0.0075, -0.0069), 0.0005011872336272: (-0.0095, -0.0087), 0.0006309573444801: (-0.0122, -0.0111), 0.0007943282347242: (-0.0156, -0.0141), 0.001: (-0.0201, -0.018), 0.0012589254117941: (-0.0259, -0.023), 0.0015848931924611: (-0.0337, -0.0295), 0.0019952623149688: (-0.044, -0.0379), 0.0025118864315095: (-0.0577, -0.049), 0.0031622776601683: (-0.0757, -0.0637), 0.0039810717055349: (-0.0994, -0.0824), 0.0050118723362727: (-0.1292, -0.1066), 0.0063095734448019: (-0.1652, -0.1382), 0.0079432823472428: (-0.205, -0.1789), 0.01: (-0.2479, -0.23)}",
+    "  kappa_eff at lambda=1e-05: 0.758-0.771",
+    "implied v_d/v_p (lambda<=1e-3) 0.667-1.171",
+    "collapse X<=2: 687 points, |dY|<0.2 0.79; 38 circuits",
+    "bias law, pooled, lambda<=1e-4: det/bare 0.181-0.810; ratio/(Omega/5) 0.837-1.100",
+    "  representative observable: slope, correlation, max exposure by model {'cluster': (1.052, 0.999, 0.4), 'fermi_ring': (1.656, 0.987, 1.912), 'mfim': (0.948, 0.999, 0.3), 'tfim': (0.971, 0.994, 0.3), 'xxz': (1.115, 0.995, 0.912), 'xxz_stag': (1.424, 0.996, 1.5), 'xy_stag': (1.304, 0.996, 1.0)}",
+    "  representative observable: exposure<=0.3, |b0|>0.01: n=132 median obs/pred 0.983 IQR 0.938-1.085 within 25% 0.89; sign agreement (all) 0.97",
+    "  all 11 observable types: slope, correlation, max exposure by model {'cluster': (1.015, 0.993, 0.4), 'fermi_ring': (1.519, 0.987, 1.912), 'mfim': (0.913, 0.993, 0.3), 'tfim': (0.895, 0.993, 0.3), 'xxz': (1.042, 0.988, 0.912), 'xxz_stag': (1.34, 0.992, 1.5), 'xy_stag': (1.138, 0.987, 1.0)}",
+    "  all 11 observable types: exposure<=0.3, |b0|>0.01: n=1113 median obs/pred 0.896 IQR 0.818-0.994 within 25% 0.80; sign agreement (all) 0.94",
+    "accuracy threshold (median detection bias at the crossing): {'cluster': (0.0098, 0.3284), 'fermi_ring': (0.0016, 0.0016), 'mfim': (0.3118, 0.6334), 'tfim': (0.0196, 0.0821), 'xxz': (0.0004, 0.0021), 'xxz_stag': (0.0011, 0.0084), 'xy_stag': (0.004, 0.0165)}",
+    "  below 0.01: 16/35 {'xxz': 6, 'xxz_stag': 5, 'xy_stag': 3, 'cluster': 1, 'fermi_ring': 1}",
+    "qDrift final-time noiseless/exact: {'mfim': (1.5019281510046685, 0.1754), 'tfim': (1.5, 0.0658)}"
+  ],
+  "inputs": [
+    "L1_amplitude_damping_mfim_n3.npz",
+    "L1_amplitude_damping_mfim_n4.npz",
+    "L1_amplitude_damping_mfim_n5.npz",
+    "L1_amplitude_damping_mfim_n6.npz",
+    "L1_amplitude_damping_tfim_n3.npz",
+    "L1_amplitude_damping_tfim_n4.npz",
+    "L1_amplitude_damping_tfim_n5.npz",
+    "L1_amplitude_damping_tfim_n6.npz",
+    "L1_correlated_zz_mfim_n3.npz",
+    "L1_correlated_zz_mfim_n4.npz",
+    "L1_correlated_zz_mfim_n5.npz",
+    "L1_correlated_zz_mfim_n6.npz",
+    "L1_correlated_zz_tfim_n3.npz",
+    "L1_correlated_zz_tfim_n4.npz",
+    "L1_correlated_zz_tfim_n5.npz",
+    "L1_correlated_zz_tfim_n6.npz",
+    "L1_decoherence_mfim_n3.npz",
+    "L1_decoherence_mfim_n4.npz",
+    "L1_decoherence_mfim_n5.npz",
+    "L1_decoherence_mfim_n6.npz",
+    "L1_decoherence_tfim_n3.npz",
+    "L1_decoherence_tfim_n4.npz",
+    "L1_decoherence_tfim_n5.npz",
+    "L1_decoherence_tfim_n6.npz",
+    "L1_depol_cluster_n3.npz",
+    "L1_depol_cluster_n4.npz",
+    "L1_depol_cluster_n5.npz",
+    "L1_depol_cluster_n6.npz",
+    "L1_depol_cluster_n7.npz",
+    "L1_depol_cluster_n8.npz",
+    "L1_depol_fermi_ring_n3.npz",
+    "L1_depol_fermi_ring_n4.npz",
+    "L1_depol_fermi_ring_n5.npz",
+    "L1_depol_fermi_ring_n6.npz",
+    "L1_depol_fermi_ring_n7.npz",
+    "L1_depol_fermi_ring_n8.npz",
+    "L1_depol_five_qubit_tfim_n2.npz",
+    "L1_depol_mfim_n3.npz",
+    "L1_depol_mfim_n4.npz",
+    "L1_depol_mfim_n5.npz",
+    "L1_depol_mfim_n6.npz",
+    "L1_depol_mfim_n7.npz",
+    "L1_depol_mfim_n8.npz",
+    "L1_depol_repetition_bit_tfim_n2.npz",
+    "L1_depol_repetition_phase_tfim_n2.npz",
+    "L1_depol_tfim_n10.npz",
+    "L1_depol_tfim_n2.npz",
+    "L1_depol_tfim_n3.npz",
+    "L1_depol_tfim_n4.npz",
+    "L1_depol_tfim_n5.npz",
+    "L1_depol_tfim_n6.npz",
+    "L1_depol_tfim_n7.npz",
+    "L1_depol_tfim_n8.npz",
+    "L1_depol_tfim_n9.npz",
+    "L1_depol_xxz_n3.npz",
+    "L1_depol_xxz_n4.npz",
+    "L1_depol_xxz_n5.npz",
+    "L1_depol_xxz_n6.npz",
+    "L1_depol_xxz_n7.npz",
+    "L1_depol_xxz_n8.npz",
+    "L1_depol_xxz_stag_n3.npz",
+    "L1_depol_xxz_stag_n4.npz",
+    "L1_depol_xxz_stag_n5.npz",
+    "L1_depol_xxz_stag_n6.npz",
+    "L1_depol_xxz_stag_n7.npz",
+    "L1_depol_xxz_stag_n8.npz",
+    "L1_depol_xy_stag_n3.npz",
+    "L1_depol_xy_stag_n4.npz",
+    "L1_depol_xy_stag_n5.npz",
+    "L1_depol_xy_stag_n6.npz",
+    "L1_depol_xy_stag_n7.npz",
+    "L1_depol_xy_stag_n8.npz",
+    "L1_phase_five_qubit_tfim_n2.npz",
+    "L1_phase_mfim_n3.npz",
+    "L1_phase_mfim_n4.npz",
+    "L1_phase_mfim_n5.npz",
+    "L1_phase_mfim_n6.npz",
+    "L1_phase_repetition_bit_tfim_n2.npz",
+    "L1_phase_repetition_phase_tfim_n2.npz",
+    "L1_phase_tfim_n2.npz",
+    "L1_phase_tfim_n3.npz",
+    "L1_phase_tfim_n4.npz",
+    "L1_phase_tfim_n5.npz",
+    "L1_phase_tfim_n6.npz",
+    "L2_depol_mfim_n4.npz",
+    "L2_depol_tfim_n4.npz"
+  ]
+}

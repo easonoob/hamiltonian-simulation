@@ -1,0 +1,274 @@
+{
+  "small": {
+    "families": [
+      [
+        "xxz",
+        3,
+        2.0
+      ],
+      [
+        "xxz",
+        4,
+        2.0
+      ],
+      [
+        "fermi_ring",
+        3,
+        2.0
+      ],
+      [
+        "fermi_ring",
+        4,
+        2.0
+      ],
+      [
+        "tfim",
+        4,
+        2.0
+      ]
+    ],
+    "cadences": [
+      4,
+      8
+    ],
+    "step_grid": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "trotter_tolerance": 0.001,
+    "exposure": [
+      0.03,
+      1.2,
+      11
+    ],
+    "budgets": [
+      1000000,
+      10000000,
+      100000000
+    ],
+    "figure_budget": 10000000,
+    "channels": [
+      "depol",
+      "phase",
+      "correlated_zz"
+    ],
+    "forecast_offsets": [
+      -0.2,
+      0,
+      0.2
+    ],
+    "test_offsets": [
+      -0.1,
+      0,
+      0.1
+    ],
+    "repeats": 256,
+    "seed": 20261118,
+    "targets": [
+      0.005,
+      0.01,
+      0.02
+    ]
+  },
+  "full": {
+    "families": [
+      [
+        "xxz",
+        3,
+        2.0
+      ],
+      [
+        "xxz",
+        4,
+        2.0
+      ],
+      [
+        "xxz",
+        5,
+        2.0
+      ],
+      [
+        "xxz",
+        6,
+        2.0
+      ],
+      [
+        "fermi_ring",
+        3,
+        2.0
+      ],
+      [
+        "fermi_ring",
+        4,
+        2.0
+      ],
+      [
+        "fermi_ring",
+        5,
+        2.0
+      ],
+      [
+        "fermi_ring",
+        6,
+        2.0
+      ],
+      [
+        "tfim",
+        4,
+        2.0
+      ],
+      [
+        "tfim",
+        6,
+        2.0
+      ],
+      [
+        "mfim",
+        4,
+        2.0
+      ],
+      [
+        "mfim",
+        6,
+        2.0
+      ]
+    ],
+    "cadences": [
+      4,
+      8
+    ],
+    "step_grid": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "trotter_tolerance": 0.001,
+    "exposure": [
+      0.01,
+      1.5,
+      49
+    ],
+    "budgets": [
+      100000,
+      300000,
+      1000000,
+      3000000,
+      10000000,
+      30000000,
+      100000000
+    ],
+    "figure_budget": 10000000,
+    "channels": [
+      "depol",
+      "phase",
+      "correlated_zz"
+    ],
+    "forecast_offsets": [
+      -0.2,
+      0,
+      0.2
+    ],
+    "test_offsets": [
+      -0.15,
+      -0.1,
+      -0.05,
+      0,
+      0.05,
+      0.1,
+      0.15
+    ],
+    "repeats": 2048,
+    "seed": 20261118,
+    "targets": [
+      0.005,
+      0.01,
+      0.02
+    ]
+  },
+  "smoke": {
+    "families": [
+      [
+        "xxz",
+        3,
+        0.35
+      ],
+      [
+        "xxz",
+        4,
+        0.35
+      ],
+      [
+        "fermi_ring",
+        3,
+        0.35
+      ],
+      [
+        "fermi_ring",
+        4,
+        0.35
+      ],
+      [
+        "tfim",
+        4,
+        0.35
+      ]
+    ],
+    "cadences": [
+      4,
+      8
+    ],
+    "step_grid": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "trotter_tolerance": 0.001,
+    "exposure": [
+      0.02,
+      0.1,
+      5
+    ],
+    "budgets": [
+      1000000,
+      10000000,
+      100000000
+    ],
+    "figure_budget": 10000000,
+    "channels": [
+      "depol",
+      "phase",
+      "correlated_zz"
+    ],
+    "forecast_offsets": [
+      -0.2,
+      0,
+      0.2
+    ],
+    "test_offsets": [
+      -0.1,
+      0,
+      0.1
+    ],
+    "repeats": 32,
+    "seed": 20261118,
+    "targets": [
+      0.005,
+      0.01,
+      0.02
+    ]
+  }
+}

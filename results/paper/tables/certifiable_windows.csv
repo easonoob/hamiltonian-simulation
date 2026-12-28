@@ -1,0 +1,10 @@
+model,assignment_error,sum,size
+fermi_ring,0.0,15,25
+fermi_ring,0.001,15,25
+fermi_ring,0.01,0,25
+tfim,0.0,0,25
+tfim,0.001,0,25
+tfim,0.01,0,25
+xxz,0.0,18,25
+xxz,0.001,17,25
+xxz,0.01,7,25

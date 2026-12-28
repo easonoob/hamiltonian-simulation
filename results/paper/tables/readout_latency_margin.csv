@@ -1,0 +1,7 @@
+model,policy,rounds,CNOT_equivalents_per_round
+xxz,scheduled,33,81.13339673041166
+xxz,abort,33,119.7297020628745
+fermi_ring,scheduled,9,212.48258213637115
+fermi_ring,abort,9,244.38742366087018
+tfim,scheduled,17,-48.082974219975334
+tfim,abort,17,-31.15294419547105

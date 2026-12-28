@@ -1,0 +1,16 @@
+{
+  "total_circuits": 42,
+  "resolved": 35,
+  "statuses": {
+    "bracketed": 35,
+    "below_grid": 6,
+    "above_grid": 1
+  },
+  "hamiltonian_groups": 7,
+  "unresolved_predictions": 0,
+  "bootstrap_replicates": 10000,
+  "seed": 22112026,
+  "interpretation": "Retrospective descriptive comparison conditional on resolved crossings; no prospective generalization claim",
+  "analytical_fitted_parameters": 0,
+  "baseline_training": "Leave one Hamiltonian out, excluding every width of that Hamiltonian"
+}

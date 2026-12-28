@@ -1,0 +1,136 @@
+{
+  "full": {
+    "models": [
+      "xxz",
+      "xxz_stag",
+      "xy_stag",
+      "tfim",
+      "mfim",
+      "cluster",
+      "fermi_ring"
+    ],
+    "sizes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "channel_models": [
+      "tfim",
+      "mfim"
+    ],
+    "channel_sizes": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "wide_sizes": [
+      9,
+      10
+    ],
+    "steps": 50,
+    "wide_steps": 10,
+    "code_steps": 10,
+    "code_syn_every": 5,
+    "native_grid": [
+      1e-05,
+      0.01
+    ],
+    "noise_points": 31,
+    "wide_points": 16,
+    "code_points": 25,
+    "reference_lambda": 0.001,
+    "reference_size": 4,
+    "shot_every": 5,
+    "repeats": 512,
+    "gate_budgets": [
+      1000000,
+      10000000
+    ],
+    "epsilon": 0.01,
+    "routing_models": [
+      "fermi_ring",
+      "tfim",
+      "xxz"
+    ],
+    "routing_sizes": [
+      4,
+      6,
+      8
+    ],
+    "routing_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "qd_circuits": 32,
+    "qd_tmax": 1.5,
+    "qd_record_dt": 0.05,
+    "qd_syn_every": 30
+  },
+  "smoke": {
+    "models": [
+      "xxz",
+      "xxz_stag",
+      "xy_stag",
+      "tfim",
+      "mfim",
+      "cluster",
+      "fermi_ring"
+    ],
+    "sizes": [
+      3,
+      4
+    ],
+    "channel_models": [
+      "tfim",
+      "mfim"
+    ],
+    "channel_sizes": [
+      4
+    ],
+    "wide_sizes": [
+      5
+    ],
+    "steps": 10,
+    "wide_steps": 10,
+    "code_steps": 2,
+    "code_syn_every": 2,
+    "native_grid": [
+      0.0001,
+      0.01
+    ],
+    "noise_points": 5,
+    "wide_points": 5,
+    "code_points": 3,
+    "reference_lambda": 0.001,
+    "reference_size": 4,
+    "shot_every": 10,
+    "repeats": 16,
+    "gate_budgets": [
+      1000000,
+      10000000
+    ],
+    "epsilon": 0.01,
+    "routing_models": [
+      "tfim"
+    ],
+    "routing_sizes": [
+      3,
+      4
+    ],
+    "routing_seeds": [
+      0,
+      1
+    ],
+    "qd_circuits": 3,
+    "qd_tmax": 0.3,
+    "qd_record_dt": 0.05,
+    "qd_syn_every": 10
+  }
+}
