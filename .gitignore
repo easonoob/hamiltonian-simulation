@@ -9,3 +9,4 @@ __pycache__/
 *.partial.npz
 .DS_Store
 pytest-of-*/
+.vscode/
