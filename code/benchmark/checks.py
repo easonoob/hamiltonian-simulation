@@ -15,7 +15,7 @@ from benchmark.experiments import confirmation_experiments_settings as settings
 from benchmark.experiments import prepare
 from benchmark.experiments import Circuit
 from benchmark.experiments import population
-from benchmark.studies import refine_figure5_PHYSICS_SOURCES as PHYSICS_SOURCES
+from benchmark.studies import refine_cadence_calibration_PHYSICS_SOURCES as PHYSICS_SOURCES
 from benchmark.physics import build_model
 from benchmark.physics import NoiseModel
 from benchmark.experiments import distributions
@@ -154,7 +154,7 @@ def matched_noise(source):
 
 
 def heldout_accuracy(source):
-    path = source / "fig10_heldout_decisions.pairs.csv.gz"
+    path = source / "heldout_decisions.pairs.csv.gz"
     frame = pd.read_csv(path, usecols=["family", "circuit", "offset", "budget", "rule", "rmse"])
     frame = frame[frame.offset.eq(0.0) & frame.rule.isin(("bias_variance", "fixed_pec"))].copy()
     frame["pass"] = frame.rmse.le(0.01)
@@ -234,8 +234,8 @@ def audit_crossovers_main():
     args = p.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    all_cases = pd.read_csv(args.primary / "fig05b_crossover_test.data.csv")
-    raw = pd.read_csv(args.primary / "fig05_decision_rule.data.csv")
+    all_cases = pd.read_csv(args.primary / "crossover_test.data.csv")
+    raw = pd.read_csv(args.primary / "decision_rule.data.csv")
     raw = raw[raw.panel.eq("cost_ratio")]
     resolved = all_cases[all_cases.status.eq("bracketed")].copy()
     rows = []
@@ -352,7 +352,7 @@ def entry_audit_crossovers():
     audit_crossovers_main()
 
 
-def check_figure5_main():
+def check_cadence_calibration_main():
     import argparse
 
     p = argparse.ArgumentParser()
@@ -514,7 +514,7 @@ def check_figure5_main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(info, indent=2) + "\n")
     print(
-        "Figure 5 checks:",
+        "Cadence and calibration checks:",
         checked,
         "conditions;",
         len(checks),
@@ -523,8 +523,8 @@ def check_figure5_main():
     )
 
 
-def entry_check_figure5():
-    check_figure5_main()
+def entry_check_cadence_calibration():
+    check_cadence_calibration_main()
 
 
 def run():

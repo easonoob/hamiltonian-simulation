@@ -833,7 +833,7 @@ def draw_overhead(records, args, out):
     figures_legend(fig, hs)
     out.save(
         fig,
-        "fig01_overhead",
+        "overhead",
         'Compiled overhead',
         data,
         rows,
@@ -933,7 +933,7 @@ def draw_dynamics(records, args, out):
         )
         out.save(
             fig,
-            f"fig02_l{level}_infinite_shot_dynamics",
+            f"l{level}_infinite_shot_dynamics",
             'Infinite-shot dynamics',
             chosen,
             rows,
@@ -1007,7 +1007,7 @@ def draw_bias(records, args, out):
         figures_legend(fig, handles(shown))
         out.save(
             fig,
-            f"fig03_l{level}_asymptotic_bias",
+            f"l{level}_asymptotic_bias",
             'Asymptotic bias',
             sources,
             rows,
@@ -1145,17 +1145,10 @@ def draw_finite(records, args, out, selection, projected=False):
                     fontsize=8,
                 )
                 figures_legend(fig, handles(shown, projected=projected))
-                num = (
-                    "04"
-                    if selection == "finite-ratio"
-                    else "12"
-                    if selection == "size"
-                    else {1: "03b", 2: "13b", 3: "14"}[level]
-                )
                 output_status = (
                     "legacy_bounded" if status == "legacy_projected" and (not projected) else status
                 )
-                name = f"fig{num}_l{level}_{selection.replace('-', '_')}_{args.reference}_{output_status}_{budget.replace(':', '_')}"
+                name = f"l{level}_{selection.replace('-', '_')}_{args.reference}_{output_status}_{budget.replace(':', '_')}"
                 caption = label
                 out.save(fig, name, caption, sources, rows)
 
@@ -1288,10 +1281,10 @@ def draw_variance(records, args, out):
     axes[0].axhline(1, color=C["ink"], ls="--", lw=0.75)
     axis_style(axes[0], True, True)
     axis_style(axes[1], False, True)
-    axes[0].set_title("(a) Cost comparison")
+    axes[0].set_title("(a) Variance comparison")
     axes[1].set_title("(b) Crossover")
     axes[0].set_xlabel("Noise exposure $\\Lambda$")
-    axes[0].set_ylabel("Cost ratio, detection / PEC")
+    axes[0].set_ylabel("Variance ratio, detection / PEC")
     axes[1].set_xlabel("Encoding overhead $\\Omega$")
     axes[1].set_ylabel("Crossover $\\Lambda^*$")
     if not any((row.get("crossover_exposure") for row in rows)):
@@ -1301,7 +1294,7 @@ def draw_variance(records, args, out):
     figures_legend(fig, hs)
     out.save(
         fig,
-        "fig05_decision_rule",
+        "decision_rule",
         'Variance crossover',
         used,
         rows,
@@ -1373,7 +1366,7 @@ def draw_error_budget(records, args, out):
         )
         out.save(
             fig,
-            f"fig06_l{level}_algorithmic_and_noise_bias",
+            f"l{level}_algorithmic_and_noise_bias",
             'Algorithmic and noise bias',
             chosen,
             rows,
@@ -1452,7 +1445,7 @@ def draw_resources(records, args, out):
     figures_legend(fig, handles(shown))
     out.save(
         fig,
-        f"fig07_resources_eps{args.eps:g}_{args.reference}",
+        f"resources_eps{args.eps:g}_{args.reference}",
         'Asymptotic resource costs',
         chosen,
         rows,
@@ -1515,7 +1508,7 @@ def draw_acceptance(records, args, out):
         figures_legend(fig, hs)
         out.save(
             fig,
-            f"fig08_l{level}_recorded_acceptance",
+            f"l{level}_recorded_acceptance",
             'Recorded acceptance',
             chosen,
             rows,
@@ -1549,10 +1542,10 @@ P_CAPTIONS = {
     "code_comparison": "Code comparison",
     "noise_and_codes": "Noise and codes",
     "hybrid_comparison": "Hybrid comparison",
-    "law_main": "Crossover and overhead",
+    "crossover": "Crossover and overhead",
     "bias_accuracy": "Bias and accuracy",
-    "qdrift_1col": "qDrift",
-    "routing_1col": "Connectivity and routing",
+    "qdrift": "qDrift",
+    "routing": "Connectivity and routing",
 }
 try:
     from scipy.optimize import brentq as figures_brentq
@@ -1904,9 +1897,9 @@ def p_input(ctx, name):
 
 
 def p_finite_ratio_file(ctx):
-    files = sorted(ctx["src"].glob(f"fig04_l1_finite_ratio_{ctx['args'].reference}_*.data.csv"))
+    files = sorted(ctx["src"].glob(f"l1_finite_ratio_{ctx['args'].reference}_*.data.csv"))
     if not files:
-        raise FileNotFoundError("missing export fig04_l1_finite_ratio_*; run the finite-ratio selection")
+        raise FileNotFoundError("missing export l1_finite_ratio_*; run the finite-ratio selection")
     kind, value = ctx["args"].budget.split(":")
 
     def matches(path):
@@ -2030,8 +2023,8 @@ def p_prefix_counts(ctx, cost, ov):
 
 def p_tables(ctx):
     pd = ctx["pd"]
-    d = p_input(ctx, "fig05_decision_rule.data.csv")
-    ov = p_input(ctx, "fig01_overhead.data.csv")
+    d = p_input(ctx, "decision_rule.data.csv")
+    ov = p_input(ctx, "overhead.data.csv")
     ov = ov[(ov.level == 1) & (ov.noise == "depol")] if "noise" in ov else ov
     cost = d[d.panel == "cost_ratio"].drop(columns="overhead", errors="ignore").copy()
     cost["s"] = [p_step(ctx, m, n, t) for m, n, t in zip(cost.model, cost.n, cost.t)]
@@ -2097,7 +2090,7 @@ def p_tables(ctx):
     return (pre, fin, cost)
 
 
-def p_fig1(ctx):
+def p_crossover(ctx):
     log = ctx["log"]
     pre, fin, cost = p_tables(ctx)
     wide_keys = ctx.get("wide_keys", set())
@@ -2126,10 +2119,10 @@ def p_fig1(ctx):
         "grid_status_fin",
         "grid_pred_fin",
     ]
-    p_write(ctx, fin[cols], "fig05b_crossover_test.data.csv")
-    p_write(ctx, pre.drop(columns=["L_min", "L_max"]), "fig05c_prefix_test.data.csv")
+    p_write(ctx, fin[cols], "crossover_test.data.csv")
+    p_write(ctx, pre.drop(columns=["L_min", "L_max"]), "prefix_test.data.csv")
     if wide_keys:
-        p_write(ctx, wide, "fig01_wide_prefixes.data.csv")
+        p_write(ctx, wide, "wide_prefixes.data.csv")
     res = fin[fin.status.isin(P_CROSSED)].copy()
     log(
         f"final time: {len(fin)} circuits, {len(res)} crossing, {(fin.status == 'below_grid').sum()} below, {(fin.status == 'above_grid').sum()} above; crossings {res.observed.min():.3f}-{res.observed.max():.2f}"
@@ -2198,7 +2191,7 @@ def p_fig1(ctx):
     log(
         f"  count check: r({weakest:g})/law median {q.median():.4f}, IQR {q.quantile(0.25):.4f}-{q.quantile(0.75):.4f}, within 1% {np.mean(abs(q - 1) < 0.01):.2f}"
     )
-    acc = p_input(ctx, "fig08_l1_recorded_acceptance.data.csv").merge(
+    acc = p_input(ctx, "l1_recorded_acceptance.data.csv").merge(
         fin[["model", "n", "cx_bare", "cx_encoded", "checks"]], on=["model", "n"]
     )
     sym = acc.arm == "sym"
@@ -2211,7 +2204,7 @@ def p_fig1(ctx):
     acc["predicted"] = np.where(sym, (1 + (1 - acc.lam) ** acc.cx_bare) / 2, iceberg)
     acc["relative_error"] = acc.acceptance / acc.predicted - 1
     acc["kappa_eff"] = -np.log(acc.acceptance) / (acc.lam * np.where(sym, acc.cx_bare, acc.cx_encoded))
-    p_write(ctx, acc.drop(columns="checks"), "fig05d_acceptance_test.data.csv")
+    p_write(ctx, acc.drop(columns="checks"), "acceptance_test.data.csv")
     sz = acc[sym & (acc.setting == "Z")]
     if len(sz):
         log(
@@ -2245,7 +2238,7 @@ def p_fig1(ctx):
     p_write(
         ctx,
         det[["model", "n", "lam", "acceptance", "kappa_eff", "variance_ratio"]],
-        "fig05b_crossover_test_n4.data.csv",
+        "crossover_test_n4.data.csv",
     )
     low = det[det.lam <= 0.001]
     if len(low):
@@ -2298,7 +2291,7 @@ def p_fig1(ctx):
         xscale="log",
         yscale="log",
         xlabel="Bare exposure $\\Lambda=\\lambda C_b$",
-        ylabel="Cost ratio $r$",
+        ylabel="Variance ratio $r$",
     )
     if wide_keys:
         ax_a.set_ylim(0.001, max(5, 1.12 * final.geometric_mean_cost_ratio.max()))
@@ -2425,14 +2418,14 @@ def p_fig1(ctx):
         columnspacing=1.2,
     )
     if wide_keys:
-        inputs = [ctx["src"] / "fig01_wide_prefixes.data.csv"]
+        inputs = [ctx["src"] / "wide_prefixes.data.csv"]
     else:
         inputs = []
     p_save(
         fig,
         ctx,
-        "law_main",
-        [ctx["src"] / "fig05_decision_rule.data.csv", ctx["src"] / "fig01_overhead.data.csv", *inputs],
+        "crossover",
+        [ctx["src"] / "decision_rule.data.csv", ctx["src"] / "overhead.data.csv", *inputs],
         level=1,
     )
     return (fin, pre)
@@ -2440,7 +2433,7 @@ def p_fig1(ctx):
 
 def p_bias_tables(ctx, fin, pre):
     log = ctx["log"]
-    b = p_input(ctx, "fig03_l1_asymptotic_bias.data.csv")
+    b = p_input(ctx, "l1_asymptotic_bias.data.csv")
     p = b.pivot_table(index=["model", "lam"], columns="arm", values="median_bias").reset_index()
     p["omega_median"] = p.model.map(fin.groupby("model").omega.median())
     p["ratio"] = p.det / p.bare
@@ -2449,14 +2442,14 @@ def p_bias_tables(ctx, fin, pre):
     p_write(
         ctx,
         p[["model", "lam", "bare", "det", "ratio", "omega_median", "predicted", "ratio_over_predicted"]],
-        "fig03c_bias_law.data.csv",
+        "bias_law.data.csv",
     )
     w = p[p.lam <= 0.0001]
     if len(w):
         log(
             f"bias law, pooled, lambda<=1e-4: det/bare {w.ratio.min():.3f}-{w.ratio.max():.3f}; ratio/(Omega/5) {w.ratio_over_predicted.min():.3f}-{w.ratio_over_predicted.max():.3f}"
         )
-    d = p_input(ctx, "fig02_l1_infinite_shot_dynamics.data.csv")
+    d = p_input(ctx, "l1_infinite_shot_dynamics.data.csv")
     o = d.pivot_table(
         index=["model", "n", "t", "lam", "obs"], columns="arm", values="expectation"
     ).reset_index()
@@ -2490,7 +2483,7 @@ def p_bias_tables(ctx, fin, pre):
                 "predicted",
             ]
         ],
-        "fig02b_bias_law_observables.data.csv",
+        "bias_law_observables.data.csv",
     )
     p_bias_fit(log, "  representative observable", o)
     return (b, p, o)
@@ -2560,13 +2553,13 @@ def p_bias_all_observables(ctx, pre):
     if not rows:
         return ctx["log"]("bias law, all observables: no representative bare/detection records")
     frame = pd.DataFrame(rows)
-    p_write(ctx, frame, "fig02c_bias_law_all_observables.data.csv")
+    p_write(ctx, frame, "bias_law_all_observables.data.csv")
     p_bias_fit(ctx["log"], f"  all {frame.obs.nunique()} observable types", frame)
 
 
 def p_legacy_accuracy(ctx, axes):
     pd, log, eps = (ctx["pd"], ctx["log"], ctx["args"].eps)
-    rs = p_input(ctx, f"fig07_resources_eps{ctx['args'].eps:g}_{ctx['args'].reference}.data.csv")
+    rs = p_input(ctx, f"resources_eps{ctx['args'].eps:g}_{ctx['args'].reference}.data.csv")
     fr_path = p_finite_ratio_file(ctx)
     fr = pd.read_csv(fr_path)
     fr = fr[fr.arm.isin(["det", "det_pec"])]
@@ -2656,10 +2649,10 @@ def p_legacy_accuracy(ctx, axes):
             loc="best",
             frameon=False,
         )
-    return [ctx["src"] / f"fig07_resources_eps{eps:g}_{ctx['args'].reference}.data.csv", fr_path]
+    return [ctx["src"] / f"resources_eps{eps:g}_{ctx['args'].reference}.data.csv", fr_path]
 
 
-def p_fig2(ctx, fin, pre):
+def p_bias_accuracy(ctx, fin, pre):
     log = ctx["log"]
     b, p, o = p_bias_tables(ctx, fin, pre)
     if ctx["records"]:
@@ -2696,7 +2689,7 @@ def p_fig2(ctx, fin, pre):
                 "bare_bias_at_crossing",
             ]
         ],
-        "fig07b_accuracy_threshold.data.csv",
+        "accuracy_threshold.data.csv",
     )
     eps = ctx["args"].eps
     log(
@@ -2781,18 +2774,18 @@ def p_fig2(ctx, fin, pre):
         ctx,
         "bias_accuracy",
         [
-            ctx["src"] / "fig03_l1_asymptotic_bias.data.csv",
-            ctx["src"] / "fig02_l1_infinite_shot_dynamics.data.csv",
+            ctx["src"] / "l1_asymptotic_bias.data.csv",
+            ctx["src"] / "l1_infinite_shot_dynamics.data.csv",
             *accuracy_paths,
         ],
         level=1,
     )
 
 
-def p_fig3(ctx):
-    d = p_input(ctx, "fig06_l2_algorithmic_and_noise_bias.data.csv")
+def p_qdrift(ctx):
+    d = p_input(ctx, "l2_algorithmic_and_noise_bias.data.csv")
     arms = [
-        ("noiseless", "Noiseless library", "0.6", ":", 1.1),
+        ("noiseless", "Noiseless qDrift", "0.6", ":", 1.1),
         ("bare", "Bare", P_ARMS["bare"][1], "-", 1.1),
         ("pec", "PEC", "k", "--", 1.1),
         ("zne_rich", "ZNE", "#999933", "-.", 1.1),
@@ -2848,12 +2841,12 @@ def p_fig3(ctx):
         },
     )
     p_save(
-        fig, ctx, "qdrift_1col", [ctx["src"] / "fig06_l2_algorithmic_and_noise_bias.data.csv"], level=2
+        fig, ctx, "qdrift", [ctx["src"] / "l2_algorithmic_and_noise_bias.data.csv"], level=2
     )
 
 
-def p_fig4(ctx):
-    path = ctx["args"].connectivity_csv or ctx["src"] / "15_connectivity_compilation.data.csv"
+def p_routing(ctx):
+    path = ctx["args"].connectivity_csv or ctx["src"] / "connectivity_compilation.data.csv"
     if not Path(path).exists():
         raise FileNotFoundError(f"connectivity export not found ({path}); pass --connectivity-csv")
     d = ctx["pd"].read_csv(path)
@@ -2917,11 +2910,11 @@ def p_fig4(ctx):
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.55, 1.0))
     p_tight_layout(fig, rect=(0, 0, 1, 0.93), h_pad=0.4)
-    p_save(fig, ctx, "routing_1col", [path] + ([samples_path] if samples_path else []))
+    p_save(fig, ctx, "routing", [path] + ([samples_path] if samples_path else []))
 
 
 def draw_paper(records, args, out, all_records=None):
-    """Manuscript Figs. 1-4 and their derived tables, written to --paper-dir."""
+    """Manuscript plots and their derived tables, written to --paper-dir."""
     try:
         import pandas as pd
     except ImportError:
@@ -2952,17 +2945,17 @@ def draw_paper(records, args, out, all_records=None):
         plt.rcParams.update(rc)
         fin = pre = None
         for label, step in (
-            ("paper/law_main", lambda: p_fig1(ctx)),
-            ("paper/bias_accuracy", lambda: p_fig2(ctx, fin, pre)),
-            ("paper/qdrift_1col", lambda: p_fig3(ctx)),
-            ("paper/routing_1col", lambda: p_fig4(ctx)),
+            ("paper/crossover", lambda: p_crossover(ctx)),
+            ("paper/bias_accuracy", lambda: p_bias_accuracy(ctx, fin, pre)),
+            ("paper/qdrift", lambda: p_qdrift(ctx)),
+            ("paper/routing", lambda: p_routing(ctx)),
         ):
             if label == "paper/bias_accuracy" and fin is None:
-                out.skip(label, "needs the cost-law tables of law_main")
+                out.skip(label, "needs the cost-law tables of crossover")
                 continue
             try:
                 result = step()
-                if label == "paper/law_main":
+                if label == "paper/crossover":
                     fin, pre = result
             except Exception as e:
                 plt.close("all")
@@ -3100,7 +3093,7 @@ def main(argv=None):
                 data_out.failed.append({"stage": "input table", "reason": repr(error)})
         draw_paper(baseline, args, out, all_records=records)
         failures = data_out.failed + out.failed
-        expected = {"paper/law_main", "paper/bias_accuracy", "paper/qdrift_1col", "paper/routing_1col"}
+        expected = {"paper/crossover", "paper/bias_accuracy", "paper/qdrift", "paper/routing"}
         from benchmark.figures import stems as extension_stems
 
         expected.update(("paper/" + name for name in extension_stems(records)))
@@ -3765,11 +3758,11 @@ def accuracy_axes(ctx, axes):
         settings=("setting", "count"),
     )
     for frame, name in (
-        (pooled, "fig02_accuracy.data.csv"),
-        (by_noise, "fig02_accuracy_by_channel.data.csv"),
-        (finite, "fig02_finite_pairs.data.csv"),
-        (finite_curves, "fig02_finite_curves.data.csv"),
-        (instabilities, "fig02_signed_denominators.data.csv"),
+        (pooled, "accuracy.data.csv"),
+        (by_noise, "accuracy_by_channel.data.csv"),
+        (finite, "finite_pairs.data.csv"),
+        (finite_curves, "finite_curves.data.csv"),
+        (instabilities, "signed_denominators.data.csv"),
     ):
         paper.p_write(ctx, frame, name)
     eps = ctx["args"].eps
@@ -3825,7 +3818,7 @@ def accuracy_axes(ctx, axes):
         columnspacing=0.8,
         handletextpad=0.4,
     )
-    return [ctx["src"] / name for name in ("fig02_accuracy.data.csv", "fig02_finite_curves.data.csv")]
+    return [ctx["src"] / name for name in ("accuracy.data.csv", "finite_curves.data.csv")]
 
 
 def polarization(records, reference, n):
@@ -3879,9 +3872,9 @@ def noise_and_codes(ctx):
             "the code trade-off plot is missing a channel or code at the reference infidelity"
         )
     paths = [
-        "fig03_polarization.data.csv",
-        "fig03_channel_variance.data.csv",
-        "fig03_code_curves.data.csv",
+        "polarization.data.csv",
+        "channel_variance.data.csv",
+        "code_curves.data.csv",
     ]
     for frame, name in zip((traces, channel_curves, code_curves), paths):
         paper.p_write(ctx, frame, name)
@@ -4019,11 +4012,11 @@ def draw_manuscript(root, manifest, fonts=None):
     figure_sources = {
         name: sorted({r.path.name for key in cohorts for r in groups[key]})
         for name, cohorts in (
-            ("law_main", ("baseline", "wide")),
+            ("crossover", ("baseline", "wide")),
             ("bias_accuracy", ("baseline", "channels")),
             ("noise_and_codes", ("channels", "codes")),
-            ("qdrift_1col", ("qdrift",)),
-            ("routing_1col", ()),
+            ("qdrift", ("qdrift",)),
+            ("routing", ()),
         )
     }
     destination = root / "figures"
@@ -4069,13 +4062,13 @@ def draw_manuscript(root, manifest, fonts=None):
         paper.P_ARMS.update({k: (v[0], muted(v[1]), *v[2:]) for k, v in paper.P_ARMS.items()})
         family, rc = paper.paper_rc(fonts)
         with plt.rc_context(rc):
-            fin, pre = paper.p_fig1(ctx)
+            fin, pre = paper.p_crossover(ctx)
             ctx["records"] = base
-            paper.p_fig2(ctx, fin, pre)
+            paper.p_bias_accuracy(ctx, fin, pre)
             noise_and_codes(ctx)
-            paper.p_fig3(ctx)
+            paper.p_qdrift(ctx)
             if manifest["routing"].get("status") != "skipped":
-                paper.p_fig4(ctx)
+                paper.p_routing(ctx)
         metadata = dict(
             status="complete",
             scope=manifest["scope"],
@@ -4180,11 +4173,11 @@ def validation_style_save(fig, out, stem, *, footer=0.09):
 
 
 VALIDATION_FIGURES = (
-    "fig06_equal_budget",
-    "fig07_residual_cost",
-    "fig08_signed_denominators",
-    "fig09_cadence_calibration",
-    "fig10_heldout_decisions",
+    "equal_budget",
+    "residual_cost",
+    "signed_denominators",
+    "cadence_calibration",
+    "heldout_decisions",
 )
 RATIO_LABEL = "Residual / full hybrid RMSE"
 validation_report_RULE_STYLE = {
@@ -5444,7 +5437,7 @@ def bottom_legend(fig, items, columns=3):
     )
 
 
-def finish(fig, out, stem, num, caption, sources, bottom=0.16, top=1):
+def finish(fig, out, stem, caption, sources, bottom=0.16, top=1):
     for ax in fig.axes:
         fine_grid(ax)
     fig.tight_layout(rect=(0, bottom, 1, top), pad=0.65, w_pad=1.0, h_pad=1.15)
@@ -5478,7 +5471,6 @@ def finish(fig, out, stem, num, caption, sources, bottom=0.16, top=1):
         fig.savefig(out / f"{stem}.{suffix}", dpi=300)
     plt.close(fig)
     META[stem] = {
-        "number": str(num),
         "width": WIDTH,
         "caption": caption,
         "source_tables": sources,
@@ -5507,7 +5499,7 @@ def family_summary(frame, keys, value, seed=191126):
 
 
 def validation(out, path, dense):
-    d = pd.read_csv(path / "fig06_equal_budget.data.csv")
+    d = pd.read_csv(path / "equal_budget.data.csv")
     arms = ("bare", "pec", "det", "det_pec", "residual")
     budgets = sorted(d.budget.unique())
     assert len(budgets) == 2
@@ -5535,18 +5527,17 @@ def validation(out, path, dense):
                 draw_figures_CHANNELS[ch] if i == 0 else None,
             )
     bottom_legend(fig, method_handles(arms), 3)
-    d.to_csv(out / "fig04_equal_budget.data.csv", index=False)
+    d.to_csv(out / "equal_budget.data.csv", index=False)
     finish(
         fig,
         out,
-        "fig04_equal_budget",
-        4,
+        "equal_budget",
         'Equal-budget comparison',
-        ["validation/fig06_equal_budget.data.csv"],
+        ["validation/equal_budget.data.csv"],
         0.18,
     )
-    dense_figure5(out, dense)
-    m = pd.read_csv(path / "fig07_residual_cost.data.csv")
+    dense_cadence_calibration(out, dense)
+    m = pd.read_csv(path / "residual_cost.data.csv")
     fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.05), sharey="row")
     for j, ch in enumerate(draw_figures_CHANNELS):
         for i, metric in enumerate(("bias", "variance_cost_ratio")):
@@ -5567,17 +5558,16 @@ def validation(out, path, dense):
                 draw_figures_CHANNELS[ch] if i == 0 else None,
             )
     bottom_legend(fig, method_handles(("det", "det_pec", "residual")), 3)
-    m.to_csv(out / "figS1_bias_variance.data.csv", index=False)
+    m.to_csv(out / "bias_variance.data.csv", index=False)
     finish(
         fig,
         out,
-        "figS1_bias_variance",
-        "S1",
+        "bias_variance",
         'Bias and variance',
-        ["validation/fig07_residual_cost.data.csv"],
+        ["validation/residual_cost.data.csv"],
         0.17,
     )
-    z = pd.read_csv(path / "fig08_signed_denominators.data.csv")
+    z = pd.read_csv(path / "signed_denominators.data.csv")
     fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.0), sharey="row")
     for j, ch in enumerate(draw_figures_CHANNELS):
         for i, metric in enumerate(("zero", "negative")):
@@ -5607,14 +5597,13 @@ def validation(out, path, dense):
         for b, ls in zip(budgets, ("-", "--"), strict=True)
     ]
     bottom_legend(fig, h, 2)
-    z.to_csv(out / "figS2_normalization.data.csv", index=False)
+    z.to_csv(out / "normalization.data.csv", index=False)
     finish(
         fig,
         out,
-        "figS2_normalization",
-        "S2",
+        "normalization",
         'Signed denominators',
-        ["validation/fig08_signed_denominators.data.csv"],
+        ["validation/signed_denominators.data.csv"],
         0.2,
     )
     heldout(out, path)
@@ -5712,8 +5701,7 @@ def verified_routing(out, path):
         finish(
             fig,
             out,
-            "fig09_routing",
-            9,
+            "routing",
             'Connectivity and routing',
             [
                 "routing_verified/routing_circuits.csv",
@@ -5723,18 +5711,18 @@ def verified_routing(out, path):
             0,
             0.93,
         )
-        META["fig09_routing"]["width"] = 3.5
-        META["fig09_routing"]["origin"] = (
+        META["routing"]["width"] = 3.5
+        META["routing"]["origin"] = (
             "Compiler and fault enumeration"
         )
 
 
-def dense_figure5(out, path):
+def dense_cadence_calibration(out, path):
     s = pd.read_csv(path / "sweeps.csv")
     c = pd.read_csv(path / "calibration.csv")
     info = json.loads((path / "design.json").read_text())
     if not {"xxz", "tfim"} <= set(info["models"]):
-        raise ValueError("Figure 5 requires both XXZ and TFIM results")
+        raise ValueError("Cadence and calibration requires both XXZ and TFIM results")
     s = s[s.model.isin(("xxz", "tfim"))]
     c = c[c.model.isin(("xxz", "tfim"))]
     fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.35))
@@ -5815,28 +5803,27 @@ def dense_figure5(out, path):
         columnspacing=2,
         handlelength=3,
     )
-    s.to_csv(out / "fig05_cadence_calibration.sweeps.csv", index=False)
-    c.to_csv(out / "fig05_cadence_calibration.calibration.csv", index=False)
+    s.to_csv(out / "cadence_calibration.sweeps.csv", index=False)
+    c.to_csv(out / "cadence_calibration.calibration.csv", index=False)
     finish(
         fig,
         out,
-        "fig05_cadence_calibration",
-        5,
+        "cadence_calibration",
         'Circuit parameters',
-        ["figure5_dense/sweeps.csv", "figure5_dense/calibration.csv"],
+        ["cadence_calibration_dense/sweeps.csv", "cadence_calibration_dense/calibration.csv"],
         0.13,
         0.945,
     )
-    META["fig05_cadence_calibration"]["origin"] = (
+    META["cadence_calibration"]["origin"] = (
         "Controlled channel simulations"
     )
-    META["fig05_cadence_calibration"]["design"] = info
+    META["cadence_calibration"]["design"] = info
 
 
 def heldout(out, path):
-    confusion = pd.read_csv(path / "fig10_heldout_decisions.confusion.csv").set_index("winner")
-    agreement = pd.read_csv(path / "fig10_heldout_decisions.agreement.csv")
-    pairs = pd.read_csv(path / "fig10_heldout_decisions.pairs.csv.gz")
+    confusion = pd.read_csv(path / "heldout_decisions.confusion.csv").set_index("winner")
+    agreement = pd.read_csv(path / "heldout_decisions.agreement.csv")
+    pairs = pd.read_csv(path / "heldout_decisions.pairs.csv.gz")
     paired = pairs[(pairs.budget == 1000000) & (pairs.offset == 0)]
     circuit_excess = (
         paired.groupby(["case", "rate", "rule"], observed=True).excess_rmse.mean().reset_index()
@@ -5847,8 +5834,8 @@ def heldout(out, path):
         .rename("value")
         .reset_index()
     )
-    regret.to_csv(out / "figS3_heldout.mean_excess.csv", index=False)
-    accuracy = pd.read_csv(path / "fig10_heldout_decisions.accuracy.csv")
+    regret.to_csv(out / "heldout.mean_excess.csv", index=False)
+    accuracy = pd.read_csv(path / "heldout_decisions.accuracy.csv")
     order = [a for a in ("pec", "det", "det_pec", "residual") if a in confusion.index]
     mat = confusion.loc[order, order].to_numpy(float)
     mat = np.divide(
@@ -5920,14 +5907,13 @@ def heldout(out, path):
     finish(
         fig,
         out,
-        "figS3_heldout",
-        "S3",
+        "heldout",
         'Held-out selection',
         [
-            "validation/fig10_heldout_decisions.confusion.csv",
-            "validation/fig10_heldout_decisions.pairs.csv.gz",
-            "validation/fig10_heldout_decisions.agreement.csv",
-            "validation/fig10_heldout_decisions.accuracy.csv",
+            "validation/heldout_decisions.confusion.csv",
+            "validation/heldout_decisions.pairs.csv.gz",
+            "validation/heldout_decisions.agreement.csv",
+            "validation/heldout_decisions.accuracy.csv",
         ],
         0.16,
     )
@@ -5966,12 +5952,11 @@ def exact_accuracy(out, frame, setup):
                 draw_figures_CHANNELS[ch] if i == 0 else None,
             )
     bottom_legend(fig, method_handles(plot_style_METHODS), 3)
-    selected.to_csv(out / "fig06_exact_accuracy.data.csv", index=False)
+    selected.to_csv(out / "exact_accuracy.data.csv", index=False)
     finish(
         fig,
         out,
-        "fig06_exact_accuracy",
-        6,
+        "exact_accuracy",
         'Exact-reference RMSE',
         ["accuracy/all_method_risks.csv.gz"],
         0.19,
@@ -6070,15 +6055,14 @@ def resources(out, frame, setup, accuracy_path, cost_path):
     )
     axes_style(d, "(d)", "PEC CNOT cost", "Hybrid CNOT cost")
     bottom_legend(fig, method_handles(plot_style_METHODS), 3)
-    conv.to_csv(out / "fig07_resources.convergence.csv", index=False)
-    c.to_csv(out / "fig07_resources.overhead.csv", index=False)
-    attain.to_csv(out / "fig07_resources.attainment.csv", index=False)
-    costs.to_csv(out / "fig07_resources.target_costs.csv", index=False)
+    conv.to_csv(out / "resources.convergence.csv", index=False)
+    c.to_csv(out / "resources.overhead.csv", index=False)
+    attain.to_csv(out / "resources.attainment.csv", index=False)
+    costs.to_csv(out / "resources.target_costs.csv", index=False)
     finish(
         fig,
         out,
-        "fig07_resources",
-        7,
+        "resources",
         'Resource costs',
         [
             "accuracy/trotter_convergence.data.csv",
@@ -6142,12 +6126,11 @@ def finite_checks(out, frame, setup):
         ax.set_xscale("log")
         axes_style(ax, tag, "Average CNOT infidelity", "$\\Pr(D=0)$" if col == "zero" else "$\\Pr(D<0)$")
     bottom_legend(fig, method_handles(plot_style_METHODS), 3)
-    d.to_csv(out / "figS4_finite_checks.data.csv.gz", index=False)
+    d.to_csv(out / "finite_checks.data.csv.gz", index=False)
     finish(
         fig,
         out,
-        "figS4_finite_checks",
-        "S4",
+        "finite_checks",
         'Finite-sample MSE',
         ["accuracy/all_method_risks.csv.gz"],
         0.19,
@@ -6157,7 +6140,7 @@ def finite_checks(out, frame, setup):
 
 def calibration_sensitivity(out, path):
     for suffix in ("budgets", "offsets", "ratios", "agreement"):
-        (out / f"figS5_calibration.{suffix}.csv").unlink(missing_ok=True)
+        (out / f"calibration.{suffix}.csv").unlink(missing_ok=True)
     d = pd.read_csv(path / "dense_risks.csv.gz")
     d = d[(d.n == 4) & (d.channel == "depol") & np.isclose(d.rate, 0.0003) & (d.obs == "MZs")]
     arms = ("bare", "pec", "det", "spacetime1")
@@ -6192,12 +6175,11 @@ def calibration_sensitivity(out, path):
             bottom, f"({chr(99 + j)})", "Actual calibration offset (%)", "RMSE" if j == 0 else None
         )
     bottom_legend(fig, method_handles(arms), 4)
-    d.to_csv(out / "figS5_calibration.data.csv.gz", index=False)
+    d.to_csv(out / "calibration.data.csv.gz", index=False)
     finish(
         fig,
         out,
-        "figS5_calibration",
-        "S5",
+        "calibration",
         'Calibration sensitivity',
         ["calibration_dense/dense_risks.csv.gz"],
         0.15,
@@ -6332,7 +6314,7 @@ def draw_hardware_draw(out, data):
         )
         fig.subplots_adjust(left=0.101, right=0.982, top=0.898, bottom=0.11, wspace=0.37, hspace=0.7)
         out.mkdir(parents=True, exist_ok=True)
-        stem = "fig10_syndrome_readout"
+        stem = "syndrome_readout"
         fig.savefig(out / (stem + ".pdf"))
         fig.savefig(out / (stem + ".svg"))
         fig.savefig(out / (stem + ".png"), dpi=300)
@@ -6449,7 +6431,7 @@ def draw_method_selection_draw(out, source):
         fig.subplots_adjust(left=0.093, right=0.995, bottom=0.25, top=0.885, wspace=0.14)
         out.mkdir(parents=True, exist_ok=True)
         for ext in ("pdf", "svg", "png"):
-            fig.savefig(out / ("fig11_method_selection." + ext), dpi=300)
+            fig.savefig(out / ("method_selection." + ext), dpi=300)
         plt.close(fig)
 
 
@@ -6463,7 +6445,7 @@ def entry_draw_method_selection():
     draw_method_selection_draw(args.out, args.data)
 
 
-FIG2 = (
+BIAS_ACCURACY_LAYOUT = (
     510.236,
     327.6,
     (
@@ -6475,7 +6457,7 @@ FIG2 = (
         (377.814833, 186.879019, 117.664415, 106.087329),
     ),
 )
-FIGS1 = (
+NOISE_CODES_LAYOUT = (
     510.236,
     392.4,
     tuple(
@@ -6545,13 +6527,13 @@ def draw_thermal_revision_save(fig, axes, out, name):
     plt.close(fig)
 
 
-def figure2(original, updated, out):
-    p = data(original, "fig03c_bias_law")
-    o = data(original, "fig02b_bias_law_observables")
-    cross = data(original, "fig07b_accuracy_threshold")
-    pooled = data(updated, "fig02_accuracy")
-    finite = data(updated, "fig02_finite_curves")
-    fig, axes = draw_thermal_revision_layout(FIG2)
+def draw_bias_accuracy(original, updated, out):
+    p = data(original, "bias_law")
+    o = data(original, "bias_law_observables")
+    cross = data(original, "accuracy_threshold")
+    pooled = data(updated, "accuracy")
+    finite = data(updated, "finite_curves")
+    fig, axes = draw_thermal_revision_layout(BIAS_ACCURACY_LAYOUT)
     a, b, c, d, e, f = axes
     a.set(xscale="log", yscale="log", xlabel="CNOT noise $\\lambda$", ylabel="Detection / bare bias")
     a.yaxis.set_major_formatter(FormatStrFormatter("%g"))
@@ -6623,15 +6605,15 @@ def figure2(original, updated, out):
             ax.yaxis.set_major_formatter(FormatStrFormatter("%g"))
     for ax, letter in zip(axes, "abcdef"):
         tag(ax, f"({letter})")
-    draw_thermal_revision_save(fig, axes, out, "fig02_bias_accuracy")
+    draw_thermal_revision_save(fig, axes, out, "bias_accuracy")
 
 
-def figure_s1(original, updated, out):
-    traces = data(updated, "fig03_polarization")
-    channel = data(updated, "fig03_channel_variance")
-    codes = data(original, "fig03_code_curves")
+def draw_noise_codes(original, updated, out):
+    traces = data(updated, "polarization")
+    channel = data(updated, "channel_variance")
+    codes = data(original, "code_curves")
     at_ref = codes[np.isclose(codes.infidelity, 0.00075, rtol=0, atol=1e-14)]
-    fig, axes = draw_thermal_revision_layout(FIGS1)
+    fig, axes = draw_thermal_revision_layout(NOISE_CODES_LAYOUT)
     a, b, c, d, e, f = axes
     for ax, arm in zip((a, b), ("det", "det_pec")):
         ax.axhline(0, color=".35", lw=0.7)
@@ -6693,7 +6675,7 @@ def figure_s1(original, updated, out):
                         ls=ls,
                         fillstyle=fill,
                     )
-                    for label, ls, fill in (("Solid", "-", "full"), ("Dashed", "--", "none"))
+                    for label, ls, fill in (("Depolarizing", "-", "full"), ("Dephasing", "--", "none"))
                 ]
             )
         fig.legend(
@@ -6707,12 +6689,12 @@ def figure_s1(original, updated, out):
             handlelength=1.5,
             handletextpad=0.45,
         )
-    draw_thermal_revision_save(fig, axes, out, "fig03_noise_codes")
+    draw_thermal_revision_save(fig, axes, out, "noise_codes")
 
 
 def entry_draw_thermal_revision():
     parser = argparse.ArgumentParser(
-        description="Redraw Fig. S1 and Fig. 2 using the manuscript's original panel layout."
+        description="Redraw noise_codes and bias_accuracy using the manuscript's panel layout."
     )
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
@@ -6720,29 +6702,13 @@ def entry_draw_thermal_revision():
     args.out.mkdir(parents=True, exist_ok=True)
     _, rc = paper_rc()
     with plt.rc_context(rc):
-        figure2(args.data, args.data, args.out)
-        figure_s1(args.data, args.data, args.out)
+        draw_bias_accuracy(args.data, args.data, args.out)
+        draw_noise_codes(args.data, args.data, args.out)
 
 
-FIGURES = {
-    "Fig1": ("law_main", "Crossover and overhead"),
-    "Fig2": ("fig02_bias_accuracy", "Bias and accuracy"),
-    "Fig3": ("fig06_exact_accuracy", "Exact-reference RMSE"),
-    "Fig4": ("fig07_resources", "Resource costs"),
-    "Fig5": ("fig10_syndrome_readout", "Syndrome readout"),
-    "Fig6": ("fig09_routing", "Connectivity and routing"),
-    "Fig7": ("fig11_method_selection", "Method selection"),
-    "FigS1": ("fig03_noise_codes", "Noise and codes"),
-    "FigS2": ("fig04_equal_budget", "Equal-budget comparison"),
-    "FigS3": ("fig05_cadence_calibration", "Circuit parameters"),
-    "FigS4": ("qdrift_1col", "qDrift"),
-    "FigS5": ("figS1_bias_variance", "Bias and variance"),
-    "FigS6": ("figS2_normalization", "Signed denominators"),
-    "FigS7": ("figS3_heldout", "Held-out selection"),
-    "FigS8": ("figS4_finite_checks", "Finite-sample MSE"),
-    "FigS9": ("figS5_calibration", "Calibration sensitivity"),
-}
-FORMATS = ("pdf", "svg", "png")
+from benchmark.publication import FIGURES
+
+FORMATS = ("pdf",)
 
 
 def render_paper_render(root, *, skip_routing=False):
@@ -6784,13 +6750,13 @@ def render_paper_render(root, *, skip_routing=False):
     data_out.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="render-", dir=root) as d:
         stage = Path(d)
-        for name in ("law_main", "qdrift_1col"):
+        for name in ("crossover", "qdrift"):
             for ext in FORMATS:
                 shutil.copyfile(primary / f"{name}.{ext}", stage / f"{name}.{ext}")
         _, rc = paper_rc()
         with plt.rc_context(rc):
-            figure2(primary, primary, stage)
-            figure_s1(primary, primary, stage)
+            draw_bias_accuracy(primary, primary, stage)
+            draw_noise_codes(primary, primary, stage)
         draw.validation(stage, validation, controlled)
         draw.exact_accuracy(stage, frame, setup)
         draw.resources(stage, frame, setup, accuracy, root / "costs" / "accuracy_costs.csv")
@@ -6805,16 +6771,16 @@ def render_paper_render(root, *, skip_routing=False):
             if f.name.endswith((".csv", ".csv.gz")):
                 shutil.copyfile(f, data_out / f.name)
         rendered = set()
-        for key, (stem, _) in FIGURES.items():
-            if key == "Fig6" and skip_routing:
+        for stem in FIGURES:
+            if stem == "routing" and skip_routing:
                 continue
             for ext in FORMATS:
                 f = stage / f"{stem}.{ext}"
                 if not f.is_file() or f.stat().st_size == 0:
                     raise FileNotFoundError(f"generated figure is missing: {f.name}")
-                shutil.copyfile(f, out / f"{key}.{ext}")
-            rendered.add(key)
-        if rendered != set(FIGURES) - ({"Fig6"} if skip_routing else set()):
+                shutil.copyfile(f, out / f"{stem}.{ext}")
+            rendered.add(stem)
+        if rendered != set(FIGURES) - ({"routing"} if skip_routing else set()):
             raise ArithmeticError("figure coverage incomplete")
     print(f"Rendered {len(rendered)} figures.")
 

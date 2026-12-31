@@ -21,7 +21,7 @@ from benchmark.experiments import Circuit
 from benchmark.experiments import logical_references
 from benchmark.experiments import confirmation_core_ARMS as ARMS
 from benchmark.experiments import confirmation_core_BRANCHES as BRANCHES
-from benchmark.experiments import distributions as refine_figure5_distributions
+from benchmark.experiments import distributions as refine_cadence_calibration_distributions
 from benchmark.experiments import costs
 from benchmark.experiments import confirmation_experiments_settings as settings
 from benchmark.experiments import signed_mean
@@ -55,7 +55,7 @@ from benchmark.runtime import compile_benchmark
 
 ROOT = Path(__file__).resolve().parents[2]
 
-refine_figure5_PHYSICS_SOURCES = {
+refine_cadence_calibration_PHYSICS_SOURCES = {
     p.relative_to(ROOT / "code").as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
     for p in sorted((ROOT / "code").rglob("*.py"))
 }
@@ -116,7 +116,7 @@ def design(profile):
     )
 
 
-def refine_figure5_evaluate(job):
+def refine_cadence_calibration_evaluate(job):
     key, conditions, out, budget = job
     model, n, steps, time_value, cadence, channel = key
     circuit = Circuit(model, n, steps, time_value, cadence)
@@ -143,7 +143,7 @@ def refine_figure5_evaluate(job):
         with np.load(cache, allow_pickle=False) as saved:
             if json.loads(saved["metadata"].item()) != metadata:
                 raise ValueError(f"Conditions differ for {cache}; use a new output directory")
-            if json.loads(saved["physics_sources"].item()) != refine_figure5_PHYSICS_SOURCES:
+            if json.loads(saved["physics_sources"].item()) != refine_cadence_calibration_PHYSICS_SOURCES:
                 raise ValueError(f"Physics source hashes differ for {cache}")
             factors = json.loads(saved["factors"].item())
             output = {
@@ -152,7 +152,7 @@ def refine_figure5_evaluate(job):
     else:
         chunks, factors = ([], [])
         for start in range(0, len(conditions), 2):
-            value, gamma = refine_figure5_distributions(
+            value, gamma = refine_cadence_calibration_distributions(
                 prepared, NoiseModel(channel), conditions[start : start + 2]
             )
             chunks.append(value)
@@ -163,7 +163,7 @@ def refine_figure5_evaluate(job):
         }
         archive = dict(
             metadata=np.array(json.dumps(metadata)),
-            physics_sources=np.array(json.dumps(refine_figure5_PHYSICS_SOURCES)),
+            physics_sources=np.array(json.dumps(refine_cadence_calibration_PHYSICS_SOURCES)),
             factors=np.array(json.dumps(factors)),
         )
         for basis, pair in output.items():
@@ -212,8 +212,8 @@ def refine_figure5_evaluate(job):
     return rows
 
 
-def refine_figure5_main():
-    parser = argparse.ArgumentParser(description="Controlled, directly evaluated scans for Figure 5.")
+def refine_cadence_calibration_main():
+    parser = argparse.ArgumentParser(description="Controlled, directly evaluated cadence and calibration scans.")
     parser.add_argument("--profile", choices=("smoke", "small", "full"), default="small")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=2)
@@ -228,9 +228,9 @@ def refine_figure5_main():
     started, rows = (time.monotonic(), [])
     tasks = [(key, conditions, args.out, args.budget) for key, conditions in jobs]
     with ProcessPoolExecutor(max_workers=args.workers) as executor:
-        for i, result in enumerate(executor.map(refine_figure5_evaluate, tasks)):
+        for i, result in enumerate(executor.map(refine_cadence_calibration_evaluate, tasks)):
             rows.extend(result)
-            print(f"Figure 5: {i + 1}/{len(tasks)} physical circuit-channel jobs", flush=True)
+            print(f"Cadence and calibration: {i + 1}/{len(tasks)} physical circuit-channel jobs", flush=True)
     frame = pd.DataFrame(rows)
     keys = ["model", "n", "steps", "time", "cadence", "channel", "rate", "offset", "budget", "obs"]
     if (
@@ -275,8 +275,8 @@ def refine_figure5_main():
     print(json.dumps(info, indent=2), flush=True)
 
 
-def entry_refine_figure5():
-    refine_figure5_main()
+def entry_refine_cadence_calibration():
+    refine_cadence_calibration_main()
 
 
 refine_calibration_PHYSICS_SOURCES = {
@@ -1623,14 +1623,14 @@ def generate(root):
     a = root / "accuracy" / "figures"
     setup = json.loads((root / "accuracy" / "confirmation_setup.json").read_text())
     run = json.loads((root / "primary" / "run_manifest.json").read_text())
-    c = read(p / "fig05b_crossover_test.data.csv")
-    b = read(p / "fig07b_accuracy_threshold.data.csv")
+    c = read(p / "crossover_test.data.csv")
+    b = read(p / "accuracy_threshold.data.csv")
     unique(c, ["model", "n"])
     unique(b, ["model", "n"])
     resolved = c[c.status.eq("bracketed")]
     if len(resolved) != len(b):
         raise ValueError("bias and crossover support differ")
-    ov = read(p / "fig01_overhead.data.csv")
+    ov = read(p / "overhead.data.csv")
     counts = c[["model", "n", "cx_bare", "omega"]].merge(
         ov[["model", "n", "cx_bare", "cx_encoded"]], on=["model", "n", "cx_bare"], validate="one_to_one"
     )
@@ -1641,8 +1641,8 @@ def generate(root):
         if not np.all(counts[name] == np.rint(counts[name])):
             raise ArithmeticError("noninteger compiled gate count")
         counts[name] = counts[name].astype(int)
-    write(counts, out / "Table_I_overhead_long.csv")
-    counts.pivot(index="model", columns="n", values="omega").to_csv(out / "Table_I_overhead.csv")
+    write(counts, out / "compiled_overhead_counts.csv")
+    counts.pivot(index="model", columns="n", values="omega").to_csv(out / "encoding_overhead.csv")
     costs = read(root / "costs" / "accuracy_costs.csv")
     unique(costs, ["model", "channel", "method"])
     finite = costs[np.isfinite(costs.required_cnot)]
@@ -1654,7 +1654,7 @@ def generate(root):
     tab = costs[costs.channel.eq("depol") & np.isclose(costs.infidelity, COST_DELTA)]
     arms = ["bare", "det", "pec", "spacetime1"]
     t2 = tab.pivot(index="model", columns="method", values="required_cnot")[arms]
-    (t2 / 1000000.0).to_csv(out / "Table_II_CNOT_millions.csv")
+    (t2 / 1000000.0).to_csv(out / "target_CNOT_millions.csv")
     decisions = read(root / "selection" / "decisions.csv")
     scaling = read(root / "selection_scaling" / "decisions.csv")
     selected = pd.concat([decisions, scaling[scaling.n.eq(6)]], ignore_index=True)
@@ -1685,12 +1685,12 @@ def generate(root):
                 pec_exact_rmse=q[q.arm.eq("pec")].exact_rmse.max() if s.arm != "pec" else np.nan,
             )
         )
-    write(pd.DataFrame(rows), out / "Table_III_certified_budgets.csv")
+    write(pd.DataFrame(rows), out / "certified_budgets.csv")
     t4 = read(root / "audits" / "crossovers" / "summary.csv")
-    write(t4, out / "Table_IV_crossover_prediction.csv")
+    write(t4, out / "crossover_prediction.csv")
     gates = read(root / "scaling" / "gate_counts.csv")
     unique(gates, ["model", "n", "steps", "cadence"])
-    write(gates, out / "Table_V_compiler_counts.csv")
+    write(gates, out / "compiler_counts.csv")
     six = read(root / "scaling" / "six_spin.csv")
     six = six[six.arm.isin(["pec", "spacetime1"])].copy()
     keys = ["model", "n", "steps", "time", "cadence", "infidelity", "bare_cnot"]
@@ -1704,16 +1704,16 @@ def generate(root):
     six["PEC_millions"] = six.pec / 1000000.0
     six["hybrid_millions"] = six.spacetime1 / 1000000.0
     six["PEC_over_hybrid"] = six.pec / six.spacetime1
-    write(six, out / "Table_VI_six_spin_costs.csv")
-    pooled = read(p / "fig02_accuracy.data.csv")
-    chan = read(p / "fig02_accuracy_by_channel.data.csv")
-    f = read(p / "fig02_finite_pairs.data.csv")
+    write(six, out / "six_spin_costs.csv")
+    pooled = read(p / "accuracy.data.csv")
+    chan = read(p / "accuracy_by_channel.data.csv")
+    f = read(p / "finite_pairs.data.csv")
     unique(f, ["noise", "model", "n", "infidelity", "observable", "setting", "budget"])
     ref = chan[np.isclose(chan.infidelity, DELTA, rtol=0, atol=1e-14)]
     ch = ref[ref.arm.eq("det")]
     thermal = ref[ref.noise.eq("decoherence")]
     refs = pooled[np.isclose(pooled.infidelity, DELTA, rtol=0, atol=1e-14)]
-    fc = read(p / "fig02_finite_curves.data.csv")
+    fc = read(p / "finite_curves.data.csv")
     thermal_curve = chan[(chan.noise == "decoherence") & (chan.arm == "det")]
     pop_counts = (
         f.drop_duplicates(["noise", "model", "n", "infidelity", "observable", "setting"])
@@ -1725,7 +1725,7 @@ def generate(root):
         if not q.observations.eq(num).all():
             raise ArithmeticError("pooled support differs from finite pairs")
     ch.to_csv(out / "channel_comparison_at_reference.csv", index=False)
-    code = read(p / "fig03_code_curves.data.csv")
+    code = read(p / "code_curves.data.csv")
     code[np.isclose(code.infidelity, DELTA, rtol=0, atol=1e-14)].to_csv(
         out / "code_comparison_at_reference.csv", index=False
     )
@@ -1801,11 +1801,11 @@ def generate(root):
                     (risks.sample_mse_se > 0)]
     within = ((regular.sample_mse_exact - regular.mse_exact).abs()
               / regular.sample_mse_se <= 4).mean()
-    den = read(root / "validation" / "figures" / "fig08_signed_denominators.data.csv")
-    validation = read(root / "validation" / "figures" / "fig06_equal_budget.data.csv")
+    den = read(root / "validation" / "figures" / "signed_denominators.data.csv")
+    validation = read(root / "validation" / "figures" / "equal_budget.data.csv")
     summary = dict(
         profile=run["scope"],
-        figures=len(list((root / "figures").glob("Fig*.pdf"))),
+        figures=len(list((root / "figures").glob("*.pdf"))),
         primary_jobs=len(run["expected"]),
         baseline_circuits=len(c),
         resolved_crossovers=len(resolved),

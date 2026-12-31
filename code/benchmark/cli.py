@@ -71,7 +71,7 @@ def main_main(argv=None):
         return validate(argv[1:])
     parser = argparse.ArgumentParser(
         description="Run the benchmark or redraw the manuscript figures from saved results.",
-        epilog="Use reproduce.py validate --help for the matched-budget tests.",
+        epilog="Use main.py validate --help for the matched-budget tests.",
     )
     parser.add_argument(
         "mode",
@@ -322,7 +322,7 @@ COMMANDS = {
     "draw_method_selection": ("benchmark.figures", "entry_draw_method_selection"),
     "draw_thermal_revision": ("benchmark.figures", "entry_draw_thermal_revision"),
     "render_paper": ("benchmark.figures", "entry_render_paper"),
-    "refine_figure5": ("benchmark.studies", "entry_refine_figure5"),
+    "refine_cadence_calibration": ("benchmark.studies", "entry_refine_cadence_calibration"),
     "refine_calibration": ("benchmark.studies", "entry_refine_calibration"),
     "study_hardware": ("benchmark.studies", "entry_study_hardware"),
     "study_reset": ("benchmark.studies", "entry_study_reset"),
@@ -333,7 +333,7 @@ COMMANDS = {
     "reproduce_routing": ("benchmark.studies", "entry_reproduce_routing"),
     "audit_accuracy": ("benchmark.checks", "entry_audit_accuracy"),
     "audit_crossovers": ("benchmark.checks", "entry_audit_crossovers"),
-    "check_figure5": ("benchmark.checks", "entry_check_figure5"),
+    "check_cadence_calibration": ("benchmark.checks", "entry_check_cadence_calibration"),
     "check_installation": ("benchmark.checks", "entry_check_installation"),
     "verify_hardware": ("benchmark.checks", "entry_verify_hardware"),
     "verify_math": ("benchmark.checks", "entry_verify_math"),
