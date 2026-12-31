@@ -1,6 +1,6 @@
 # When error detection beats error mitigation in Hamiltonian simulation
 
-Code for reproducing the numerical experiments, figures and tables in the paper _"When error detection beats error mitigation in Hamiltonian simulation"_.
+Code for reproducing the numerical experiments, figures and tables in the paper _"When error detection beats error mitigation in Hamiltonian simulation"_ ([arXiv:2612.49029](https://arxiv.org/abs/2612.49029)).
 
 ## Run
 
@@ -25,8 +25,8 @@ The smoke profile uses smaller experiment grids. Use a separate output directory
 
 - `code/benchmark/`: simulations, experiment design, analysis and plotting
 - `code/*.json`: experiment configurations
-- `results/paper/figures/`: figures (PDF, SVG, PNG)
-- `results/paper/figure_data/`: underlying figure data
+- `results/paper/figures/`: figures (PDF)
+- `results/paper/data/`: underlying figure data
 - `results/paper/tables/`: numerical tables
 
 Please cite the associated paper if you use this code or its results.
